@@ -19,6 +19,10 @@ describe('ميزانية السياق', () => {
     expect(hook.lastContextTokens(line({ type: 'user' }))).toBeNull();
     expect(hook.decide(null)).toBeNull();
   });
+  it('الحد 200 ألف (مؤمن 2026-11-28)', () => {
+    expect(hook.WARN).toBe(200_000);
+    expect(hook.decide(199_999)).toBeNull();
+  });
   it('تحت الحد ساكت، وفوقه تنبيه، وفوق التاني تنبيه قوي', () => {
     expect(hook.decide(hook.WARN - 1)).toBeNull();
     expect(hook.decide(hook.WARN).strong).toBe(false);
