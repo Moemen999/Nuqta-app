@@ -36,6 +36,13 @@ describe('CardTransition', () => {
     expect(p.exiting).toBeUndefined();
     expect(p.layout).toBeUndefined();
   });
+
+  // react-reviewer MEDIUM: `entering` بيتقري لحظة التركيب — لو اتعرض قبل رد النظام، اللي مفعّل «تقليل الحركة» كان هيشوفه
+  it('النظام لسه ما ردّش: من غير حركة في أول رسمة', async () => {
+    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockReturnValue(new Promise<boolean>(() => {}));
+    const { getByTestId } = await render(<CardTransition testID="c" />);
+    expect(transitionProps(getByTestId('c')).entering).toBeUndefined();
+  });
 });
 
 describe('جرد: الكروت والبانرات بتتحرّك', () => {
@@ -48,6 +55,12 @@ describe('جرد: الكروت والبانرات بتتحرّك', () => {
     ['components/IncomeHomeCards.tsx', 'income_notice_', 'income_notice_'],
     ['app/(tabs)/index.tsx', 'home_banner_offline"', 'home_banner_offline'],
     ['app/(tabs)/index.tsx', 'home_banner_stale"', 'home_banner_stale'],
+    // باقي بانرات الرئيسية (visual-identity-reviewer MEDIUM): من غيرها اللي تحت البانر المتحرك كان بيتنطط بعد الحركة
+    ['app/(tabs)/index.tsx', 'home_banner_delete_pending"', 'home_banner_delete_pending'],
+    ['app/(tabs)/index.tsx', 'home_banner_cold"', 'home_banner_cold'],
+    ['app/(tabs)/index.tsx', 'home_outbox_line"', 'home_outbox_line'],
+    ['app/(tabs)/index.tsx', 'home_banner_broken_tx"', 'home_banner_broken_tx'],
+    ['app/(tabs)/index.tsx', 'home_banner_broken_wallet_${w.id}', 'home_banner_broken_wallet_'],
   ];
   it.each(cases)('%s — %s', (file, needle, label) => {
     const lines = read(file).split('\n');

@@ -323,31 +323,31 @@ function HomeScreen() {
         {/* مسح الحساب بدأ ومخلصش ← بانر خطر **من غير ✕** (بحث rnd-researcher + قرار مؤمن 2026-11-03): حساب نص-ممسوح والتسجيل
             التلقائي واقف — لو اتقفل بـ✕ المستخدم كان هيعيش ببيانات ناقصة من غير ما يعرف. المخرج الوحيد: يكمّل المسح (أو يخرج) */}
         {deletionPending && (
-          <View testID="home_banner_delete_pending" style={[styles.banner, styles.bannerDanger]}
+          <CardTransition testID="home_banner_delete_pending" style={[styles.banner, styles.bannerDanger]}
             accessibilityRole="alert" accessibilityLiveRegion="polite">
             <Text style={[styles.bannerText, { color: colors.dangerText }]}>{DELETE_PENDING_TEXT}</Text>
             <PressableScale testID="home_delete_pending_go" onPress={() => router.push('/settings-screens/delete-account')}
               accessibilityRole="button" accessibilityHint="بيفتح شاشة مسح الحساب" style={styles.bannerAction}>
               <Text style={[styles.bannerActionText, { color: colors.dangerText }]}>كمّل المسح</Text>
             </PressableScale>
-          </View>
+          </CardTransition>
         )}
         {/* الأرقام اللي فوق قديمة ← بانر خطر **من غير ✕**: عمرها ما تتعرض من غير ما يبان (قرار مؤمن) */}
         {/* بعد مهلة التحميل بس، زي «مفيش نت» (offlineEmpty): الكاش بيتعرض في أول ثانية من كل فتح والنت شغال، والجملة
             «مفيش نت دلوقتي» كانت بتلمع أحمر غلط (اتشاف على الشاومي 2026-11-07). «(قديم)» جنب الإجمالي بيبان من الأول */}
         {coldShownFigures && loadWindowPassed && (
-          <View testID="home_banner_cold" style={[styles.banner, styles.bannerDanger, { minHeight: MIN_TOUCH }]}
+          <CardTransition testID="home_banner_cold" style={[styles.banner, styles.bannerDanger, { minHeight: MIN_TOUCH }]}
             accessibilityRole="alert" accessibilityLiveRegion="polite">
             <Text style={[styles.bannerText, { color: colors.dangerText }]}>{coldFiguresText(coldShownFigures.savedAt, formatTime)}</Text>
-          </View>
+          </CardTransition>
         )}
         {/* عمليات في الطابور المتشفّر ولسه ما اترفعتش (الميزة 7): بعد فتحة باردة من غير نت مش بتبان في «آخر العمليات»
             (الإعادة بتستنى السيرفر)، فالسطر ده من غير ✕ هو اللي بيقول إنها موجودة. بيستخبى وهي شغالة بس (M4، الجولة الأخيرة):
             النت شغال والإعادة وقفت ← المدخلات لسه هنا، والجملة من غير «نت» */}
         {!!outboxText && (
-          <View testID="home_outbox_line" style={[styles.banner, styles.bannerWarn]} accessibilityLiveRegion="polite">
+          <CardTransition testID="home_outbox_line" style={[styles.banner, styles.bannerWarn]} accessibilityLiveRegion="polite">
             <Text style={[styles.bannerText, { color: colors.accentText }]}>{outboxText}</Text>
-          </View>
+          </CardTransition>
         )}
         {offlineEmpty && !cold && !hidden('offline') && (
           <CardTransition testID="home_banner_offline" style={[styles.banner, styles.bannerRow, styles.bannerWarn]} accessibilityLiveRegion="polite">
@@ -364,25 +364,25 @@ function HomeScreen() {
         )}
         {/* بند B (قرار مؤمن 2026-11-06): عملية مستندها بايظ برّه كل حسبة ← الرصيد اللي فوق ناقصها، فلازم يبان. من غير ✕ */}
         {brokenTransactions.length > 0 && (
-          <View testID="home_banner_broken_tx" style={[styles.banner, styles.bannerDanger]}
+          <CardTransition testID="home_banner_broken_tx" style={[styles.banner, styles.bannerDanger]}
             accessibilityRole="alert" accessibilityLiveRegion="polite">
             <Text style={[styles.bannerText, { color: colors.dangerText }]}>{brokenTransactionsBannerText(brokenTransactions.length)}</Text>
             <PressableScale testID="home_broken_tx_go" onPress={() => router.push('/archive')}
               accessibilityRole="button" accessibilityHint="بيفتح الأرشيف" style={styles.bannerAction}>
               <Text style={[styles.bannerActionText, { color: colors.dangerText }]}>{BROKEN_TX_ACTION}</Text>
             </PressableScale>
-          </View>
+          </CardTransition>
         )}
         {/* المؤرشفة كمان (silent-failure-hunter): الرقم الغلط مبيبطلش يبقى غلط لما المحفظة تتأرشف */}
         {brokenWallets.map(w => (
-          <View key={w.id} testID={`home_banner_broken_wallet_${w.id}`} style={[styles.banner, styles.bannerDanger]}
+          <CardTransition key={w.id} testID={`home_banner_broken_wallet_${w.id}`} style={[styles.banner, styles.bannerDanger]}
             accessibilityRole="alert" accessibilityLiveRegion="polite">
             <Text style={[styles.bannerText, { color: colors.dangerText }]}>{w.archived ? brokenArchivedWalletBannerText(w.name) : brokenWalletBannerText(w.name)}</Text>
             <PressableScale testID={`home_broken_wallet_go_${w.id}`} onPress={() => router.push('/settings-screens/wallets')}
               accessibilityRole="button" accessibilityLabel={`${BROKEN_WALLET_ACTION} — ${w.name}`} style={styles.bannerAction}>
               <Text style={[styles.bannerActionText, { color: colors.dangerText }]}>{BROKEN_WALLET_ACTION}</Text>
             </PressableScale>
-          </View>
+          </CardTransition>
         ))}
         {noWallets && !cold && (
           <View testID="home_no_wallets" style={styles.noWallets}>
