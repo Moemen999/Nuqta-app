@@ -1,0 +1,9 @@
+[
+ {"name":"01_home","shot":"shots/home.png","bg":"bg/nuqta_bg_gold_11_00001_.png","h":"كل فلوسك في مكان واحد","s":"رصيد كل محفظة، وصرفت كام الشهر ده"},
+ {"name":"02_reports","shot":"shots/reports.png","bg":"bg/nuqta_bg_lapis_11_00001_.png","h":"اعرف فلوسك راحت فين","s":"مصاريفك حسب الفئة، ومقارنة بالشهر اللي فات"},
+ {"name":"03_budget","shot":"shots/budget.png","bg":"bg/nuqta_bg_sand_11_00001_.png","h":"حط ميزانية وامشي عليها","s":"حد لكل فئة، وتعرف أول ما تعدّيه"},
+ {"name":"04_debts","shot":"shots/debts.png","bg":"bg/nuqta_bg_gold_23_00001_.png","h":"ليك كام وعليك كام","s":"كل دين وكل دفعة متسجلين"},
+ {"name":"05_subs","shot":"shots/subs.png","bg":"bg/nuqta_bg_lapis_23_00001_.png","h":"اشتراكاتك تحت عينك","s":"بيفكّرك قبل المعاد، وتسجّلها بضغطة"},
+ {"name":"06_gamiya","shot":"shots/gamiya.png","bg":"bg/nuqta_bg_sand_23_00001_.png","h":"الجمعية من غير ورقة وقلم","s":"كل قسط بمعاده، وعارف دورك في الجمعية"},
+ {"name":"07_archive","shot":"shots/archive.png","bg":"bg/nuqta_bg_gold_11_00001_.png","h":"كل عملية محفوظة","s":"فلتر بالتاريخ وصدّر على إكسيل"}
+]
