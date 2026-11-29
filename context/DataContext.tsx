@@ -12,7 +12,7 @@ import {
   CHARGE_IN_FLIGHT_DELETE_BLOCK, CHARGE_IN_FLIGHT_DELETE_BLOCK_GAMIYA, NO_ACCOUNT_DELETE_BLOCK_DEBT, NO_ACCOUNT_DELETE_BLOCK_GAMIYA, NO_ACCOUNT_DELETE_BLOCK_SUBSCRIPTION, NO_CONNECTION_DELETE_BLOCK_SUBSCRIPTION, FAILED_DELETE_BLOCK_SUBSCRIPTION, UNCERTAIN_DELETE_BLOCK_SUBSCRIPTION, BROKEN_DATA_DELETE_BLOCK_SUBSCRIPTION, cascadeDeleteBlock, categoryDeleteBlock, debtTransactionIds, gamiyaTransactionIds, reassignTargetsBlock, settlementNote, subscriptionTransactionIds, walletDeleteBlock,
   type ArchiveBlock, type CascadeDeleteBlock, type CascadeKind,
 } from '@/lib/archiving';
-import { reportAtomicFailure, type AtomicOp } from '@/lib/atomicFailure';
+import { isConnectivityError, reportAtomicFailure, type AtomicOp } from '@/lib/atomicFailure';
 import { buildFeedbackDoc, type FeedbackType } from '@/lib/feedback';
 import { debtLinkedEditPlan, debtRoleOf, installmentEditMessage, linkedEditAlreadyApplied, storableAmount, type LinkedEditNext } from '@/lib/linkedEdit';
 import {
@@ -1831,6 +1831,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
    */
   async function walletAtomic(
     id: string, op: 'delete' | 'archive',
+    // ممنوع أي `t.update`/`t.delete` قبل `return block`: `commitSent` بيتعلّم بس لما `write` ترجّع null (money-reviewer 2026-11-29، LOW-1)
     write: (t: FirestoreTransaction, serverWallets: { id: string; archived?: boolean }[]) => Promise<ArchiveBlock | null>,
     landed: (data: Record<string, unknown> | undefined) => boolean,
   ): Promise<WalletAtomicResult> {
@@ -1842,6 +1843,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
     const known = [...new Set([id, ...latestWallets.current.map(w => w.id)])];
     const label: AtomicOp = op === 'delete' ? 'مسح المحفظة' : 'أرشفة المحفظة';
     let result: WalletAtomicResult = { outcome: 'done' };
+    // فايرستور مبتبعتش الـcommit غير بعد ما دالة الذرة تخلص (`TransactionRunner` في SDK v12: `updateFunction(...).then(commit)`)،
+    // فلو ولا محاولة وصلت لآخرها والكتابة جاهزة يبقى أكيد مفيش حاجة اتكتبت ← «مفيش نت» مش «مش متأكدين» (قرار مؤمن 2026-11-28).
+    // مبيترجعش false: محاولة بعتت الـcommit وبعدين اتعادت وقرايتها فشلت لسه ممكن تكون وصلت
+    let commitSent = false;
     try {
       await countPending(runTransaction(db, async (t) => {
         result = { outcome: 'done' };
@@ -1851,15 +1856,20 @@ export function DataProvider({ children }: { children: ReactNode }) {
         const serverWallets = snaps.filter(x => x.exists()).map(x => ({ id: x.id, archived: (x.data() as { archived?: unknown }).archived === true }));
         const block = await write(t, serverWallets);
         if (block) result = { outcome: 'blocked', block };
+        else commitSent = true;
       }));
       return result;
     } catch (e) {
+      if (!commitSent) {
+        noteAtomicFailure(label, e);
+        return { outcome: isConnectivityError(e) ? 'no-connection' : 'failed' };
+      }
       try {
         const snap = await withTimeout(getDocFromServer(ref), LANDED_CHECK_TIMEOUT_MS);
         // الـcommit وصل والرد ضاع ← اتعمل فعلاً
         if (landed(snap.exists() ? snap.data() as Record<string, unknown> : undefined)) return { outcome: 'done' };
         noteAtomicFailure(label, e);
-        return { outcome: (e as { code?: string })?.code === 'unavailable' ? 'no-connection' : 'failed' };
+        return { outcome: isConnectivityError(e) ? 'no-connection' : 'failed' };
       } catch (checkError) {
         console.warn('[wallet] landed check failed', op, (checkError as { code?: string })?.code ?? 'timeout');
         noteAtomicFailure(label, e);
@@ -3674,6 +3684,8 @@ export function DataProvider({ children }: { children: ReactNode }) {
     const subRef = doc(db, 'users', user, 'subscriptions', id);
     let result: CascadeDeleteResult = { outcome: 'done' };
     let tooBig: string[] | null = null;
+    // زي `walletAtomic`: الـcommit مبيتبعتش غير بعد آخر الدالة، فلو ولا محاولة وصلت للمسح ← أكيد ما اتمسحش
+    let commitSent = false;
     try {
       await countPending(runTransaction(db, async (t) => {
         result = { outcome: 'done' };
@@ -3723,16 +3735,21 @@ export function DataProvider({ children }: { children: ReactNode }) {
         }
         txIds.forEach(x => t.delete(doc(db, 'users', user, 'transactions', x)));
         t.delete(subRef);
+        commitSent = true;
       }));
       if (tooBig) return deleteWithTransactions('subscription', name, subRef, tooBig, label);
       return result;
     } catch (e) {
+      if (!commitSent) {
+        noteAtomicFailure('حذف الاشتراك', e);
+        return { outcome: 'blocked', ...(isConnectivityError(e) ? NO_CONNECTION_DELETE_BLOCK_SUBSCRIPTION : FAILED_DELETE_BLOCK_SUBSCRIPTION) };
+      }
       try {
         const snap = await withTimeout(getDocFromServer(subRef), LANDED_CHECK_TIMEOUT_MS);
         // الـcommit وصل والرد ضاع ← اتمسح (الاشتراك وعملياته في نفس الذرة)
         if (!snap.exists()) return { outcome: 'done' };
         noteAtomicFailure('حذف الاشتراك', e);
-        return { outcome: 'blocked', ...((e as { code?: string })?.code === 'unavailable' ? NO_CONNECTION_DELETE_BLOCK_SUBSCRIPTION : FAILED_DELETE_BLOCK_SUBSCRIPTION) };
+        return { outcome: 'blocked', ...(isConnectivityError(e) ? NO_CONNECTION_DELETE_BLOCK_SUBSCRIPTION : FAILED_DELETE_BLOCK_SUBSCRIPTION) };
       } catch (checkError) {
         console.warn('[subscription] delete landed check failed', (checkError as { code?: string })?.code ?? 'timeout');
         noteAtomicFailure('حذف الاشتراك', e);

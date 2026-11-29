@@ -47,6 +47,11 @@ export function atomicFailureCode(e: unknown): string {
 /** النت (أو السيرفر مش بيرد) — متوقّع وبيحصل كتير، فتحذير مش خطأ */
 const CONNECTIVITY = new Set(['unavailable', 'deadline-exceeded']);
 
+/** نفس تصنيف Sentry للشاشة: «مفيش نت» ولا «ما اتعملش» — عشان الاتنين ميختلفوش (silent-failure-hunter 2026-11-29، LOW-1) */
+export function isConnectivityError(e: unknown): boolean {
+  return CONNECTIVITY.has(atomicFailureCode(e));
+}
+
 /**
  * قطع النت بيتبعت **مرة واحدة لكل عملية في الجلسة** — أوفلاين كل دوسة كانت
  * هتبقى حدث، ومفيش معلومة جديدة في التاني (security-reviewer: الحصة).
