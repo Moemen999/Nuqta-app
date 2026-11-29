@@ -4,6 +4,7 @@ import AttentionSheet from '@/components/AttentionSheet';
 import { buildAttentionItems } from '@/lib/homeAttention';
 import { VERIFY_SPAM_HINT, useEmailVerification } from '@/lib/useEmailVerification';
 import { cardElevation, MIN_TOUCH, categoryIconSize, radius, space, typeScale, heroIconGap, heroIconSize, leading, fabClearance } from '@/lib/tokens';
+import { CardTransition } from '@/components/CardTransition';
 import { IncomeAutoNotices } from '@/components/IncomeHomeCards';
 import { ChargeAutoNotices } from '@/components/ChargeHomeCards';
 import PendingSummary from '@/components/PendingSheet';
@@ -349,17 +350,17 @@ function HomeScreen() {
           </View>
         )}
         {offlineEmpty && !cold && !hidden('offline') && (
-          <View testID="home_banner_offline" style={[styles.banner, styles.bannerRow, styles.bannerWarn]} accessibilityLiveRegion="polite">
+          <CardTransition testID="home_banner_offline" style={[styles.banner, styles.bannerRow, styles.bannerWarn]} accessibilityLiveRegion="polite">
             <Text style={[styles.bannerText, styles.bannerFlex, { color: colors.accentText }]}>{OFFLINE_TEXT}</Text>
             <DismissButton testID="home_banner_dismiss_offline" onPress={() => dismiss('offline')} hint={DISMISS_HINT} label={dismissLabel('offline')} announce={DISMISSED_ANNOUNCEMENT} />
-          </View>
+          </CardTransition>
         )}
         {staleFigures && !hidden('stale') && (
-          <View testID="home_banner_stale" style={[styles.banner, styles.bannerRow, styles.bannerDanger]}
+          <CardTransition testID="home_banner_stale" style={[styles.banner, styles.bannerRow, styles.bannerDanger]}
             accessibilityRole="alert" accessibilityLiveRegion="polite">
             <Text style={[styles.bannerText, styles.bannerFlex, { color: colors.dangerText }]}>{STALE_FIGURES_TEXT}</Text>
             <DismissButton testID="home_banner_dismiss_stale" onPress={() => dismiss('stale')} hint={DISMISS_HINT} label={dismissLabel('stale')} announce={DISMISSED_ANNOUNCEMENT} />
-          </View>
+          </CardTransition>
         )}
         {/* بند B (قرار مؤمن 2026-11-06): عملية مستندها بايظ برّه كل حسبة ← الرصيد اللي فوق ناقصها، فلازم يبان. من غير ✕ */}
         {brokenTransactions.length > 0 && (

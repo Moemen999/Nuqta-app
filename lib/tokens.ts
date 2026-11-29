@@ -219,3 +219,6 @@ export function cardElevation(c: { shadow: string | null }): ViewStyle {
   if (!c.shadow) return {};
   return { shadowColor: c.shadow, shadowOpacity: 0.07, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 };
 }
+
+/** مدد حركة ظهور/اختفاء كروت الرئيسية (مللي ثانية) — قصيرة عشان الكارت ميتأخرش عن اللي بعده */
+export const cardMotion = { enterMs: 200, exitMs: 160, layoutMs: 200 } as const;

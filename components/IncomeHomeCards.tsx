@@ -12,6 +12,7 @@ import {
   incomeDiffNote, incomeOpenPeriods, incomePeriodLabel, morePeriodsPhrase, type RecurringIncome,
 } from '@/lib/recurringIncome';
 import { overlayStyle, sheetStyle, sheetTitleStyle, stickyFooterStyle, typeScale, radius, space, bigAmountInputStyle, leading } from '@/lib/tokens';
+import { CardTransition } from '@/components/CardTransition';
 import { BUSY_NOTICE, useBusyKey } from '@/lib/useBusy';
 import { useIncomeAutoRecord } from '@/lib/useIncomeAutoRecord';
 import { useLockAwareAnnounce } from '@/lib/useLockAwareAnnounce';
@@ -74,7 +75,7 @@ export function IncomeAutoNotices() {
   return (
     <View style={styles.wrap}>
       {notices.map(n => (
-        <View key={n.id} testID={`income_notice_${n.kind}`} style={[styles.notice, n.kind === 'error' && { borderColor: colors.dangerBorder }]}
+        <CardTransition key={n.id} testID={`income_notice_${n.kind}`} style={[styles.notice, n.kind === 'error' && { borderColor: colors.dangerBorder }]}
           accessibilityLiveRegion="polite">
           {/* علامة «اتسجل» شكل بس (`LineIcon` مخفية) — الاسم المنطوق من غيرها */}
           {n.kind === 'recorded' && <View style={styles.noticeIcon}><LineIcon name="checkmark-circle-outline" size={16} color={colors.textSecondary} /></View>}
@@ -85,7 +86,7 @@ export function IncomeAutoNotices() {
           </Text>
           {/* رسالة حدث (اتسجل/ما اتسجلش) مش حالة — الـ✕ هنا بيقفلها خالص ومبترجعش */}
           <DismissButton onPress={() => dismiss(n.id)} label={n.name ? `اقفل رسالة "${n.name}"` : 'اقفل الرسالة'} />
-        </View>
+        </CardTransition>
       ))}
     </View>
   );
@@ -107,9 +108,7 @@ export default function IncomeHomeCards() {
 
   const pending = usePendingIncomes();
 
-  // مفيش حركة خروج للكارت عن قصد: LayoutAnimation ما عملش أي حاجة على الجهاز
-  // (Galaxy A56، New Architecture) حتى بمدة 3 ثواني — الكارت بيختفي على طول.
-  // حركة بايظة أوحش من مفيش؛ لو اتعملت تاني تبقى بند لوحده بمكتبة تانية (TIMELINE).
+  // الحركة (ظهور/اختفاء/تحريك الباقي) من `CardTransition` بـreanimated — `LayoutAnimation` ما عملش حاجة على الجهاز (Galaxy A56، New Architecture).
 
   /** بيرجّع اتسجل ولا لأ — شيت المبلغ مبيتقفلش على فشل عشان الرقم اللي اتكتب مايضيعش */
   async function record(inc: RecurringIncome, key: string, amount: number) {
@@ -150,7 +149,7 @@ export default function IncomeHomeCards() {
         const busy = busyKey === `rec_${inc.id}`;
         const more = keys.length - 1;
         return (
-          <View key={inc.id} style={styles.card} testID={`income_card_${inc.id}`}>
+          <CardTransition key={inc.id} style={styles.card} testID={`income_card_${inc.id}`}>
             <View style={styles.titleRow}>
               <View style={styles.titleIcon}><LineIcon name="cash-outline" size={typeScale.title} color={colors.accentText} /></View>
               <Text numberOfLines={2} style={styles.title} accessibilityRole="header">{`"${inc.name}" نزل؟`}</Text>
@@ -173,7 +172,7 @@ export default function IncomeHomeCards() {
               <Button variant="secondary" size="sm" label="ما نزلش" disabled={busyKey !== null}
                 onPress={() => confirmSkip(inc, key)} accessibilityLabel={`"${inc.name}" ما نزلش`} />
             </View>
-          </View>
+          </CardTransition>
         );
       })}
 

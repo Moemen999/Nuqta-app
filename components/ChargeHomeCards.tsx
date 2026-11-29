@@ -19,6 +19,7 @@ import { todayStr, walletHistoryName } from '@/lib/finance';
 import { MONEY_MASK, moneyText, speakable } from '@/lib/money';
 import { incomeDiffNote, morePeriodsPhrase } from '@/lib/recurringIncome';
 import { overlayStyle, sheetStyle, sheetTitleStyle, stickyFooterStyle, typeScale, radius, space, bigAmountInputStyle, leading } from '@/lib/tokens';
+import { CardTransition } from '@/components/CardTransition';
 import { BUSY_NOTICE, useBusyKey } from '@/lib/useBusy';
 import { useChargeAutoRecord } from '@/lib/useChargeAutoRecord';
 import { useLockAwareAnnounce } from '@/lib/useLockAwareAnnounce';
@@ -195,7 +196,7 @@ export function ChargeAutoNotices() {
   return (
     <View style={styles.wrap}>
       {notices.map(n => (
-        <View key={n.id} testID={`charge_notice_${n.kind}`} style={[styles.notice, n.kind === 'error' && { borderColor: colors.dangerBorder }]}>
+        <CardTransition key={n.id} testID={`charge_notice_${n.kind}`} style={[styles.notice, n.kind === 'error' && { borderColor: colors.dangerBorder }]}>
           {n.kind === 'recorded' && <View style={styles.noticeIcon}><LineIcon name="checkmark-circle-outline" size={16} color={colors.textSecondary} /></View>}
           <Text style={[styles.noticeText, n.kind === 'error' && { color: colors.dangerText }]}>
             {n.text}
@@ -203,7 +204,7 @@ export function ChargeAutoNotices() {
           </Text>
           {/* رسالة حدث (اتسجل/ما اتسجلش) مش حالة — الـ✕ هنا بيقفلها خالص ومبترجعش */}
           <DismissButton onPress={() => dismiss(n.id)} label="اقفل الرسالة" />
-        </View>
+        </CardTransition>
       ))}
     </View>
   );
@@ -338,7 +339,7 @@ export default function ChargeHomeCards({ kind }: { kind?: ChargeKind } = {}) {
         // قسطك مش مقروء ← "استلمت" بيفتح الشيت بخانة قسطك (مش تسجيل هيترفض)
         const instUnreadable = inst === null;
         return (
-          <View key={busyId(p)} style={styles.card} testID={`charge_card_${p.id}${p.payout ? '_payout' : ''}`}>
+          <CardTransition key={busyId(p)} style={styles.card} testID={`charge_card_${p.id}${p.payout ? '_payout' : ''}`}>
             <View accessible accessibilityLabel={speakable(`${plainTitleOf(p)} ${p.kind === 'subscription' ? `معاده ${p.labelOf(charge.key)}` : p.labelOf(charge.key)}، من ${walletHistoryName(wallets, p.walletId)}${more > 0 ? `، ${morePeriodsPhrase(more)} بعدها` : ''}${p.kind === 'subscription' && charge.key.slice(0, 7) !== today.slice(0, 7) ? `، ${SUB_RECORDS_TODAY_HINT}` : ''}، ${p.payout ? 'هتستلم' : 'هيتخصم'} ${moneyText(charge.amount, amountsHidden)}${showInst ? `، ${PAYOUT_INSTALLMENT_LINE} ${moneyText(inst, amountsHidden)}` : ''}${instUnreadable ? `، ${PAYOUT_INSTALLMENT_UNREADABLE_LINE}` : ''}`)}>
             <View style={styles.titleRow}>
               <View style={styles.titleIcon}><LineIcon name={p.kind === 'subscription' ? 'receipt-outline' : 'people-outline'} size={typeScale.title} color={colors.accentText} /></View>
@@ -385,7 +386,7 @@ export default function ChargeHomeCards({ kind }: { kind?: ChargeKind } = {}) {
                   accessibilityLabel={`"${p.name}" لسه`} accessibilityHint="الكارت هيستخبّى النهاردة بس" />
               )}
             </View>
-          </View>
+          </CardTransition>
         );
       })}
 
