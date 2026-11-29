@@ -1842,6 +1842,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
     const known = [...new Set([id, ...latestWallets.current.map(w => w.id)])];
     const label: AtomicOp = op === 'delete' ? 'مسح المحفظة' : 'أرشفة المحفظة';
     let result: WalletAtomicResult = { outcome: 'done' };
+    // فايرستور مبتبعتش الـcommit غير بعد ما دالة الذرة تخلص (`TransactionRunner` في SDK v12: `updateFunction(...).then(commit)`)،
+    // فلو ولا محاولة وصلت لآخرها والكتابة جاهزة يبقى أكيد مفيش حاجة اتكتبت ← «مفيش نت» مش «مش متأكدين» (قرار مؤمن 2026-11-28).
+    // مبيترجعش false: محاولة بعتت الـcommit وبعدين اتعادت وقرايتها فشلت لسه ممكن تكون وصلت
+    let commitSent = false;
     try {
       await countPending(runTransaction(db, async (t) => {
         result = { outcome: 'done' };
@@ -1851,9 +1855,14 @@ export function DataProvider({ children }: { children: ReactNode }) {
         const serverWallets = snaps.filter(x => x.exists()).map(x => ({ id: x.id, archived: (x.data() as { archived?: unknown }).archived === true }));
         const block = await write(t, serverWallets);
         if (block) result = { outcome: 'blocked', block };
+        else commitSent = true;
       }));
       return result;
     } catch (e) {
+      if (!commitSent) {
+        noteAtomicFailure(label, e);
+        return { outcome: (e as { code?: string })?.code === 'unavailable' ? 'no-connection' : 'failed' };
+      }
       try {
         const snap = await withTimeout(getDocFromServer(ref), LANDED_CHECK_TIMEOUT_MS);
         // الـcommit وصل والرد ضاع ← اتعمل فعلاً
@@ -3674,6 +3683,8 @@ export function DataProvider({ children }: { children: ReactNode }) {
     const subRef = doc(db, 'users', user, 'subscriptions', id);
     let result: CascadeDeleteResult = { outcome: 'done' };
     let tooBig: string[] | null = null;
+    // زي `walletAtomic`: الـcommit مبيتبعتش غير بعد آخر الدالة، فلو ولا محاولة وصلت للمسح ← أكيد ما اتمسحش
+    let commitSent = false;
     try {
       await countPending(runTransaction(db, async (t) => {
         result = { outcome: 'done' };
@@ -3723,10 +3734,15 @@ export function DataProvider({ children }: { children: ReactNode }) {
         }
         txIds.forEach(x => t.delete(doc(db, 'users', user, 'transactions', x)));
         t.delete(subRef);
+        commitSent = true;
       }));
       if (tooBig) return deleteWithTransactions('subscription', name, subRef, tooBig, label);
       return result;
     } catch (e) {
+      if (!commitSent) {
+        noteAtomicFailure('حذف الاشتراك', e);
+        return { outcome: 'blocked', ...((e as { code?: string })?.code === 'unavailable' ? NO_CONNECTION_DELETE_BLOCK_SUBSCRIPTION : FAILED_DELETE_BLOCK_SUBSCRIPTION) };
+      }
       try {
         const snap = await withTimeout(getDocFromServer(subRef), LANDED_CHECK_TIMEOUT_MS);
         // الـcommit وصل والرد ضاع ← اتمسح (الاشتراك وعملياته في نفس الذرة)
