@@ -1,0 +1,19 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:P;src:url(fonts/IBMPlexSansArabic_400Regular.ttf);font-weight:400}
+@font-face{font-family:P;src:url(fonts/IBMPlexSansArabic_700Bold.ttf);font-weight:700}
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden;font-family:P;background:#0b1020}
+#bg{position:absolute;inset:0;background-size:cover;background-position:center}
+#shade{position:absolute;inset:0;background:linear-gradient(#0b1020cc 0%,#0b102000 32%,#0b102000 75%,#0b1020dd 100%)}
+h1{position:absolute;top:70px;left:60px;right:60px;margin:0;text-align:center;color:#f3e6c4;font-weight:700;font-size:64px;line-height:1.25}
+p{position:absolute;top:165px;left:80px;right:80px;margin:0;text-align:center;color:#d4c49a;font-size:34px;line-height:1.4}
+/* phone: a plain bezel, the screen is the untouched screenshot (only the system status bar is clipped) */
+#phone{position:absolute;left:50%;top:270px;transform:translateX(-50%);width:500px;padding:14px;border-radius:58px;background:#05070d;box-shadow:0 0 0 2px #c9a35a55,0 40px 90px #000c}
+#screen{width:500px;height:960px;border-radius:44px;overflow:hidden;position:relative;background:#0a0d14}
+#screen img{position:absolute;top:0;left:0;width:500px;display:block}
+#mark{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#c9a35a;font-weight:700;font-size:30px;letter-spacing:1px}
+</style></head><body>
+<div id="bg" style="background-image:url({{BG}})"></div><div id="shade"></div>
+<h1>{{H}}</h1><p>{{S}}</p>
+<div id="phone"><div id="screen"><img src="{{SHOT}}" style="top:calc(-{{CROP}}px * 500 / 1080)"></div></div>
+<div id="mark">نقطة · مصاريفك بالمصري</div>
+</body></html>
