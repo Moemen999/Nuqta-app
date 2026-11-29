@@ -74,7 +74,7 @@ export default function DataLoadErrorBanner() {
   if (!visible) return null;
 
   return (
-    <View testID="data_load_error_banner" style={[styles.wrap, { paddingTop: insets.top + 8 }]} accessibilityRole="alert"
+    <View testID="data_load_error_banner" style={[styles.wrap, { paddingTop: insets.top + space.sm }]} accessibilityRole="alert"
       accessibilityLiveRegion="polite">
       <View style={styles.titleRow}>
         <Text style={[styles.title, styles.titleFlex]}>{LOAD_ERROR_TITLE}</Text>

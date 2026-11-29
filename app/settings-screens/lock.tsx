@@ -69,7 +69,7 @@ export default function LockScreen_Settings() {
   return (
     <ScrollView
       style={styles.container}
-      contentContainerStyle={[styles.content, { paddingTop: insets.top + 16 }]}
+      contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xxl }]}
       keyboardShouldPersistTaps="handled">
       <View style={styles.headerRow}>
         <BackButton />

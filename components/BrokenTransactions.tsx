@@ -215,7 +215,7 @@ function makeStyles(c: ThemeColors) {
     rowTop: { flexDirection: 'row-reverse', justifyContent: 'space-between', gap: space.sm },
     rowTitle: { flex: 1, color: c.text, fontSize: font.subtitle, textAlign: 'right' },
     rowAmount: { color: c.textSecondary, fontSize: font.subtitle },
-    rowMark: { color: c.dangerText, fontSize: font.label, textAlign: 'right', marginTop: space.xxs / 2 },
+    rowMark: { color: c.dangerText, fontSize: font.label, textAlign: 'right', marginTop: space.hair },
     rowDate: { color: c.textSecondary, fontSize: font.label, textAlign: 'right' },
     overlay: overlayStyle,
     sheet: { ...sheetStyle(c, { maxHeight: '90%' }), padding: 0, overflow: 'hidden' },

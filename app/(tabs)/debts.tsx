@@ -81,7 +81,7 @@ export default function DebtsTabScreen() {
   }, [params.tab, params.at]);
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 16 }]}>
+    <View style={[styles.container, { paddingTop: insets.top + space.xxl }]}>
       {/* tablist + tab بحالة (بند E) جوّه المكوّن المشترك — نفس التخطيط (دراسة الشكل) */}
       <SegmentedControl style={styles.switcher} value={tab} onChange={setTab} segments={[
         { key: 'debts', label: 'الديون', testID: 'debts_tab_debts' },

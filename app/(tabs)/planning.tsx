@@ -28,7 +28,7 @@ export default function PlanningScreen() {
   }, []));
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 16 }]}>
+    <View style={[styles.container, { paddingTop: insets.top + space.xxl }]}>
       <SegmentedControl style={styles.switcher} value={section} onChange={changeSection} segments={[
         { key: 'budget', label: 'الميزانية', testID: 'planning_tab_budget' },
         { key: 'shakhbata', label: 'توزيع الدخل', testID: 'planning_tab_shakhbata' },

@@ -67,6 +67,10 @@ describe.each(FILES)('%s', (file) => {
       .filter((m) => !m.endsWith(':0'));
     expect(found.sort()).toEqual([...(OFF_SCALE[file] ?? [])].sort());
   });
+  // نفس القاعدة على الحساب: `insets.top + 16` ← `insets.top + space.xxl`
+  it('مفيش رقم حرفي في حساب مسافة', () => {
+    expect(src.match(/\b(?:padding|margin|gap)[A-Za-z]*:\s*[A-Za-z_.]+\s*[+-]\s*\d+(?![\d.])/g)).toBeNull();
+  });
   // درجة السطر من نفس مقاس الخط اللي جنبها: `leading.caption` مع `typeScale.caption`، و`leading.body` مع
   // `typeScale.body` (أو `font.subtitle` = 14). الأوسع (`loose`) لجملة الترحيب بس.
   it('درجة السطر مطابقة لمقاس الخط', () => {

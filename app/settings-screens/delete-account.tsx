@@ -162,7 +162,7 @@ export default function DeleteAccountScreen() {
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + 16 }]} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xxl }]} keyboardShouldPersistTaps="handled">
         <View style={styles.headerRow}>
           <BackButton onPress={busy ? () => {} : undefined} />
           <ScreenTitle>مسح الحساب</ScreenTitle>

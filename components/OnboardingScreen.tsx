@@ -63,7 +63,7 @@ export default function OnboardingScreen({ onDone }: { onDone: () => void }) {
   const slide = SLIDES[index];
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20 }]}>
+    <View style={[styles.container, { paddingTop: insets.top + space.xxxl, paddingBottom: insets.bottom + space.xxxl }]}>
       <PressableScale accessibilityRole="button" testID="onboarding_skip_button" style={styles.skipBtn} onPress={finish}>
         <Text style={styles.skipText}>تخطي</Text>
       </PressableScale>

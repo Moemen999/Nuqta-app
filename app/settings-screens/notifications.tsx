@@ -127,7 +127,7 @@ export default function NotificationsScreen() {
   return (
     <ScrollView
       style={styles.container}
-      contentContainerStyle={[styles.content, { paddingTop: insets.top + 16 }]}
+      contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xxl }]}
       keyboardShouldPersistTaps="handled">
       <View style={styles.headerRow}>
         <BackButton />

@@ -197,7 +197,7 @@ export default function FirstRunSetup() {
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + 16 }]} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xxl }]} keyboardShouldPersistTaps="handled">
         {step === 'wallets' ? (
           <>
             <Text style={styles.title}>محافظك</Text>

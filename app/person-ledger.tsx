@@ -129,7 +129,7 @@ export default function PersonLedgerScreen() {
   const summaryZeroText = evenWithOpen ? 'اللي ليا قد اللي عليا' : 'متسدد بالكامل';
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={[styles.content, { paddingTop: insets.top + 16 }]}
+    <ScrollView style={styles.container} contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xxl }]}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag">
       <View style={styles.headerRow}>

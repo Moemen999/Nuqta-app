@@ -164,7 +164,7 @@ function DevSeed() {
   const busy = phase === 'base' || phase === 'linked' || phase === 'wiping';
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={[styles.content, { paddingTop: insets.top + 16 }]}>
+    <ScrollView style={styles.container} contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xxl }]}>
       <View style={styles.headerRow}>
         <BackButton />
         <ScreenTitle>بيانات التجربة (للمطوّر)</ScreenTitle>
