@@ -4,7 +4,7 @@ import AttentionSheet from '@/components/AttentionSheet';
 import { buildAttentionItems } from '@/lib/homeAttention';
 import { VERIFY_SPAM_HINT, useEmailVerification } from '@/lib/useEmailVerification';
 import { cardElevation, MIN_TOUCH, categoryIconSize, radius, space, typeScale, heroIconGap, heroIconSize, leading, fabClearance } from '@/lib/tokens';
-import { CardTransition } from '@/components/CardTransition';
+import { CardTransition, LayoutShift } from '@/components/CardTransition';
 import { IncomeAutoNotices } from '@/components/IncomeHomeCards';
 import { ChargeAutoNotices } from '@/components/ChargeHomeCards';
 import PendingSummary from '@/components/PendingSheet';
@@ -410,6 +410,8 @@ function HomeScreen() {
             يخلص، ميزانية فئة، اشتراك وقسط جمعية جايين (`AttentionSheet`). فوق آخر العمليات زي ما كانوا */}
         <AttentionSheet items={attentionItems} email={emailVerification} loadWindowPassed={loadWindowPassed}
           transfersFailed={transfersStatus === 'failed'} />
+        {/* آخر العمليات بيطلع مكانه براحة لما بانر/كارت فوقه يختفي (LayoutShift) */}
+        <LayoutShift>
         <Text testID="home_recent_title" style={styles.sectionTitle} accessibilityRole="header">آخر العمليات</Text>
         {/* قبل مهلة التحميل أو والعمليات لسه جاية ← ولا كلمة؛ وقعت ← ما وصلتش (مش «لسه ما سجلتش») — `recentEmptyText` */}
         {recent.length === 0 && !(coldShownFigures && coldShownFigures.recent.length > 0) && !!emptyRecentText && (
@@ -508,6 +510,7 @@ function HomeScreen() {
           </PressableScale>
         )}
         </View>
+        </LayoutShift>
       </ScrollView>
     </View>
   );

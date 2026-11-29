@@ -78,3 +78,30 @@ describe('جرد: الكروت والبانرات بتتحرّك', () => {
     expect(`${label}: ${line}`).toMatch(/<CardTransition\b/);
   });
 });
+
+describe('LayoutShift — آخر العمليات بيطلع براحة (تداخل اتشاف على الشاومي، 1.0.0.039)', () => {
+  afterEach(() => jest.restoreAllMocks());
+  const { LayoutShift } = require('@/components/CardTransition');
+
+  it('بالحركة: layout بس، من غير ظهور/اختفاء', async () => {
+    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(false);
+    const { getByTestId } = await render(<LayoutShift testID="s" />);
+    await act(async () => {});
+    const p = transitionProps(getByTestId('s'));
+    expect(p.layout).toBeTruthy();
+    expect(p.entering).toBeUndefined();
+    expect(p.exiting).toBeUndefined();
+  });
+
+  it('تقليل الحركة: ولا حاجة', async () => {
+    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true);
+    const { getByTestId } = await render(<LayoutShift testID="s" />);
+    await act(async () => {});
+    expect(transitionProps(getByTestId('s')).layout).toBeUndefined();
+  });
+
+  it('جرد: عنوان «آخر العمليات» جوه LayoutShift', () => {
+    const src = fs.readFileSync(path.resolve(__dirname, '../../app/(tabs)/index.tsx'), 'utf8');
+    expect(src).toMatch(/<LayoutShift>\s*\n\s*<Text testID="home_recent_title"/);
+  });
+});

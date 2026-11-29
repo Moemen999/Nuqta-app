@@ -19,3 +19,14 @@ export function CardTransition({ children, ...rest }: ViewProps & { children?: R
   const reduce = useReduceMotionKnown();
   return <Animated.View {...rest} {...(reduce === false ? MOTION : {})}>{children}</Animated.View>;
 }
+
+const SHIFT = { layout: LinearTransition.duration(cardMotion.layoutMs) };
+
+/**
+ * للي تحت الكروت (آخر العمليات): مبيظهرش ولا بيختفي، بس بيطلع مكانه براحة لما كارت فوقه يختفي. من غيره كان بيقفز
+ * فورًا والكارت لسه بيختفي **فوقه** — تداخل اتشاف على الشاومي (بناء 1.0.0.039).
+ */
+export function LayoutShift({ children, ...rest }: ViewProps & { children?: React.ReactNode }) {
+  const reduce = useReduceMotionKnown();
+  return <Animated.View {...rest} {...(reduce === false ? SHIFT : {})}>{children}</Animated.View>;
+}
