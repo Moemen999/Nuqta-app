@@ -15,7 +15,7 @@
  */
 const fs = require('fs');
 
-const WARN = 150_000;
+const WARN = 200_000;
 const STRONG = 250_000;
 const TAIL_BYTES = 2_000_000;
 
