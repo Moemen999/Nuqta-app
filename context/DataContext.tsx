@@ -12,7 +12,7 @@ import {
   CHARGE_IN_FLIGHT_DELETE_BLOCK, CHARGE_IN_FLIGHT_DELETE_BLOCK_GAMIYA, NO_ACCOUNT_DELETE_BLOCK_DEBT, NO_ACCOUNT_DELETE_BLOCK_GAMIYA, NO_ACCOUNT_DELETE_BLOCK_SUBSCRIPTION, NO_CONNECTION_DELETE_BLOCK_SUBSCRIPTION, FAILED_DELETE_BLOCK_SUBSCRIPTION, UNCERTAIN_DELETE_BLOCK_SUBSCRIPTION, BROKEN_DATA_DELETE_BLOCK_SUBSCRIPTION, cascadeDeleteBlock, categoryDeleteBlock, debtTransactionIds, gamiyaTransactionIds, reassignTargetsBlock, settlementNote, subscriptionTransactionIds, walletDeleteBlock,
   type ArchiveBlock, type CascadeDeleteBlock, type CascadeKind,
 } from '@/lib/archiving';
-import { reportAtomicFailure, type AtomicOp } from '@/lib/atomicFailure';
+import { isConnectivityError, reportAtomicFailure, type AtomicOp } from '@/lib/atomicFailure';
 import { buildFeedbackDoc, type FeedbackType } from '@/lib/feedback';
 import { debtLinkedEditPlan, debtRoleOf, installmentEditMessage, linkedEditAlreadyApplied, storableAmount, type LinkedEditNext } from '@/lib/linkedEdit';
 import {
@@ -1831,6 +1831,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
    */
   async function walletAtomic(
     id: string, op: 'delete' | 'archive',
+    // ممنوع أي `t.update`/`t.delete` قبل `return block`: `commitSent` بيتعلّم بس لما `write` ترجّع null (money-reviewer 2026-11-29، LOW-1)
     write: (t: FirestoreTransaction, serverWallets: { id: string; archived?: boolean }[]) => Promise<ArchiveBlock | null>,
     landed: (data: Record<string, unknown> | undefined) => boolean,
   ): Promise<WalletAtomicResult> {
@@ -1861,7 +1862,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     } catch (e) {
       if (!commitSent) {
         noteAtomicFailure(label, e);
-        return { outcome: (e as { code?: string })?.code === 'unavailable' ? 'no-connection' : 'failed' };
+        return { outcome: isConnectivityError(e) ? 'no-connection' : 'failed' };
       }
       try {
         const snap = await withTimeout(getDocFromServer(ref), LANDED_CHECK_TIMEOUT_MS);
@@ -3741,7 +3742,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     } catch (e) {
       if (!commitSent) {
         noteAtomicFailure('حذف الاشتراك', e);
-        return { outcome: 'blocked', ...((e as { code?: string })?.code === 'unavailable' ? NO_CONNECTION_DELETE_BLOCK_SUBSCRIPTION : FAILED_DELETE_BLOCK_SUBSCRIPTION) };
+        return { outcome: 'blocked', ...(isConnectivityError(e) ? NO_CONNECTION_DELETE_BLOCK_SUBSCRIPTION : FAILED_DELETE_BLOCK_SUBSCRIPTION) };
       }
       try {
         const snap = await withTimeout(getDocFromServer(subRef), LANDED_CHECK_TIMEOUT_MS);

@@ -3,7 +3,7 @@ import { clearFirestore, signInTestUser } from '@/test-utils/emulator';
 import { getMockUid, setMockUid } from '@/test-utils/mockAuth';
 import { renderDataProvider } from '@/test-utils/renderDataProvider';
 import { todayStr } from '@/lib/finance';
-import { NO_CONNECTION_DELETE_BLOCK_SUBSCRIPTION, UNCERTAIN_DELETE_BLOCK_SUBSCRIPTION } from '@/lib/archiving';
+import { FAILED_DELETE_BLOCK_SUBSCRIPTION, NO_CONNECTION_DELETE_BLOCK_SUBSCRIPTION, UNCERTAIN_DELETE_BLOCK_SUBSCRIPTION } from '@/lib/archiving';
 import { doc, getDocFromServer, runTransaction } from 'firebase/firestore';
 
 /**
@@ -42,6 +42,19 @@ const landThenFail = () => runMock.mockImplementationOnce(async (_db: unknown, f
 });
 /** سؤال «وصلت؟» على السجل نفسه (مش مستند الحساب اللي بيتسأل من مكان تاني) */
 const landedChecks = (col: string) => serverGetMock.mock.calls.filter(([ref]) => String((ref as { path?: string }).path ?? '').includes(`/${col}/`)).length;
+/** محاولة أولى جهّزت الكتابة (ممكن تكون وصلت) وبعدين اتعادت وقرايتها فشلت — العلامة مبتترجعش false */
+const stagedThenReadsFail = () => runMock.mockImplementationOnce(async (_db: unknown, fn: TxFn) => {
+  await actualFs.runTransaction(db, fn);
+  await fn({ get: async () => { throw unavailable(); } });
+});
+/** النت بطيء: `deadline-exceeded` وإحنا بنقرا ← برضه «مفيش نت» */
+const readsTimeOut = () => runMock.mockImplementationOnce(async (_db: unknown, fn: TxFn) => {
+  await fn({ get: async () => { throw Object.assign(new Error('deadline'), { code: 'deadline-exceeded' }); } });
+});
+/** غلطة مش نت (صلاحيات) وإحنا بنقرا ← failed مش «مفيش نت» */
+const readsDenied = () => runMock.mockImplementationOnce(async (_db: unknown, fn: TxFn) => {
+  await fn({ get: async () => { throw Object.assign(new Error('denied'), { code: 'permission-denied' }); } });
+});
 const serverCheckFails = () => serverGetMock.mockImplementation(async () => { throw unavailable(); });
 
 let harness: Awaited<ReturnType<typeof renderDataProvider>>;
@@ -103,4 +116,33 @@ it('مسح اشتراك: الكتابة اتبعتت والرد ضاع وسؤا�
   const id = await makeSub();
   landThenFail(); serverCheckFails();
   expect(await harness.api().deleteSubscription(id)).toEqual({ outcome: 'blocked', ...UNCERTAIN_DELETE_BLOCK_SUBSCRIPTION });
+});
+
+it('مسح محفظة: محاولة جهّزت الكتابة وبعدين قراية فشلت ← uncertain (العلامة مبتترجعش)', async () => {
+  const w = harness.api().wallets[1];
+  stagedThenReadsFail(); serverCheckFails();
+  expect(await harness.api().deleteWallet(w.id)).toEqual({ outcome: 'uncertain' });
+});
+
+it('مسح محفظة: deadline-exceeded وإحنا بنقرا ← no-connection', async () => {
+  const w = harness.api().wallets[1];
+  readsTimeOut(); serverCheckFails();
+  expect(await harness.api().deleteWallet(w.id)).toEqual({ outcome: 'no-connection' });
+});
+
+it('مسح اشتراك: permission-denied وإحنا بنقرا ← «ما اتمسحش» مش «مفيش نت»، ومن غير سؤال «وصلت؟»', async () => {
+  const id = await makeSub();
+  readsDenied(); serverCheckFails();
+  expect(await harness.api().deleteSubscription(id)).toEqual({ outcome: 'blocked', ...FAILED_DELETE_BLOCK_SUBSCRIPTION });
+  expect(landedChecks('subscriptions')).toBe(0);
+});
+
+it('حارس الـSDK: دالة الذرة جهّزت مسح وبعدين رمت ← مفيش commit والمستند لسه على السيرفر', async () => {
+  // القرار كله قايم على إن فايرستور مبتبعتش الكتابة غير بعد ما الدالة تخلص — لو نسخة جاية غيّرت ده، الاختبار ده يحمر
+  const w = harness.api().wallets[1];
+  await expect(actualFs.runTransaction(db, async (t: { delete: (r: unknown) => void }) => {
+    t.delete(userDoc('wallets', w.id));
+    throw Object.assign(new Error('denied'), { code: 'permission-denied' });
+  })).rejects.toThrow();
+  expect(await onServer('wallets', w.id)).toBeTruthy();
 });
