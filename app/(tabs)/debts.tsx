@@ -24,7 +24,7 @@ import {
   categoryLabelById, debtEntryArchivedWalletBlock, debtEntryDeleteMessage, debtEntryDeletePlan, debtGrandTotal, debtPaid, debtPaidLabel, groupDebtsByPerson,
   INSTALLMENT_COUNT_NOT_SAVED, installmentCountEditRefusal, storableCount, installmentProgressLabel, installmentValue,
   reverseDebtPrefill, walletHistoryName, todayStr, type DebtEntryKind } from '@/lib/finance';
-import { cardElevation, MIN_TOUCH, overlayStyle, radius, sheetStyle, sheetTitleStyle, space, stickyFooterStyle, typeScale, leading } from '@/lib/tokens';
+import { cardElevation, MIN_TOUCH, overlayStyle, radius, sheetStyle, sheetTitleStyle, space, stickyFooterStyle, typeScale, leading, scrollEndPad } from '@/lib/tokens';
 import { ActionSheet, type SheetAction } from '@/components/ActionSheet';
 import { BUSY_NOTICE, useBusy, useBusyKey } from '@/lib/useBusy';
 import * as Contacts from 'expo-contacts';
@@ -624,7 +624,7 @@ function makeStyles(c: ThemeColors) {
     container: { flex: 1, backgroundColor: c.bg },
     switcher: { marginHorizontal: space.xxl, marginBottom: space.sm },
     scrollArea: { flex: 1 },
-    content: { padding: space.xxl, paddingBottom: 40 },
+    content: { padding: space.xxl, paddingBottom: scrollEndPad },
     titleRow: { flexDirection: 'row-reverse', justifyContent: 'space-between', alignItems: 'center', marginBottom: space.xxl },
     summaryRow: { flexDirection: 'row-reverse', gap: space.md, marginBottom: space.md },
     summaryCard: { flex: 1, backgroundColor: c.surface, borderRadius: radius.xl, padding: space.lg, ...cardElevation(c) },

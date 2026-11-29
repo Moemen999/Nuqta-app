@@ -192,12 +192,12 @@ function Celebrate() {
 
 function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
-    overlay: { ...overlayCenteredStyle, paddingHorizontal: 24 },
+    overlay: { ...overlayCenteredStyle, paddingHorizontal: space.huge },
     card: {
       alignSelf: 'stretch', backgroundColor: c.nav, borderRadius: radius.xl, borderWidth: 1, borderColor: c.borderStrong,
-      borderRightWidth: 4, borderRightColor: c.accent, padding: 20, gap: 8,
+      borderRightWidth: 4, borderRightColor: c.accent, padding: space.xxxl, gap: space.sm,
     },
-    textBlock: { gap: 10 },
+    textBlock: { gap: space.md },
     title: { color: c.text, fontSize: typeScale.title, fontWeight: '700', textAlign: 'right' },
     body: { color: c.textSecondary, fontSize: typeScale.body, lineHeight: leading.body, textAlign: 'right' },
     okBtn: {

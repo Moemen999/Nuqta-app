@@ -692,7 +692,7 @@ function makeStyles(c: ThemeColors, insetBottom: number) {
   return StyleSheet.create({
     screenTitle: { marginBottom: space.xxl },
     container: { flex: 1, backgroundColor: c.bg },
-    content: { padding: space.xxxl, paddingBottom: 24 },
+    content: { padding: space.xxxl, paddingBottom: space.huge },
     row: { flexDirection: 'row-reverse', gap: space.sm, marginBottom: space.sm },
     // دراسة الشكل خطوة 2: الشرايح من غير إطار لحد ما تتختار (`quietSelectionStyle`)، 44 للمس، والمبلغ هو البطل
     typeBtn: { flex: 1, borderWidth: 1.5, borderRadius: radius.md, minHeight: MIN_TOUCH, justifyContent: 'center', alignItems: 'center' },

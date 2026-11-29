@@ -1,4 +1,4 @@
-import { cardElevation, MIN_TOUCH, categoryIconSize, radius, space, typeScale } from '@/lib/tokens';
+import { cardElevation, MIN_TOUCH, categoryIconSize, radius, space, typeScale, scrollEndPad } from '@/lib/tokens';
 import { PeriodChips } from '@/components/PeriodChips';
 import { HeroAmount } from '@/components/HeroAmount';
 import { Money } from '@/components/Money';
@@ -485,8 +485,8 @@ function makeStyles(c: ThemeColors) {
     screenTitle: { marginBottom: space.xl },
     container: { flex: 1, backgroundColor: c.bg },
     scrollArea: { flex: 1 },
-    content: { padding: space.xxl, paddingBottom: 40 },
-    dateRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: 8, marginTop: 10 },
+    content: { padding: space.xxl, paddingBottom: scrollEndPad },
+    dateRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: space.sm, marginTop: space.md },
     // نفس زرار التاريخ في الأرشيف (visual-identity-reviewer: كان نفس الزرار بشكلين)
     dateBtn: { flex: 1, backgroundColor: c.surface2, borderWidth: 1.5, borderColor: c.controlEdge, borderRadius: radius.md, paddingHorizontal: space.lg, minHeight: MIN_TOUCH, justifyContent: 'center' },
     dateBtnText: { color: c.text, fontSize: typeScale.body, textAlign: 'center' },
@@ -502,13 +502,13 @@ function makeStyles(c: ThemeColors) {
     metricLabel: { color: c.textSecondary, fontSize: typeScale.caption, textAlign: 'right' },
     sectionTitle: { color: c.text, fontSize: typeScale.title, fontWeight: '700', textAlign: 'right', marginTop: space.huge, marginBottom: space.xxs },
     hintText: { color: c.textSecondary, fontSize: typeScale.caption, textAlign: 'right', marginBottom: space.md },
-    chipRow: { flexDirection: 'row-reverse', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
+    chipRow: { flexDirection: 'row-reverse', flexWrap: 'wrap', gap: space.sm, marginBottom: space.lg },
     chip: { borderWidth: 1.5, borderRadius: radius.md, paddingHorizontal: space.lg, minHeight: MIN_TOUCH, justifyContent: 'center' },
     emptyState: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'center', paddingVertical: space.xxxl },
-    bars: { marginTop: 8, gap: 14, backgroundColor: c.surface, borderRadius: radius.xl, paddingHorizontal: space.xxl, paddingVertical: space.xxl, ...cardElevation(c) },
-    barRow: { gap: 6 },
+    bars: { marginTop: space.sm, gap: space.xl, backgroundColor: c.surface, borderRadius: radius.xl, paddingHorizontal: space.xxl, paddingVertical: space.xxl, ...cardElevation(c) },
+    barRow: { gap: space.xs },
     // بيلف مع تكبير الخط بدل ما يقص الاسم (a11y-architect)
-    barHead: { flexDirection: 'row-reverse', flexWrap: 'wrap', alignItems: 'baseline', gap: 8 },
+    barHead: { flexDirection: 'row-reverse', flexWrap: 'wrap', alignItems: 'baseline', gap: space.sm },
     barName: { flex: 1, minWidth: 120, color: c.text, fontSize: typeScale.body, textAlign: 'right' },
     barNameWrap: { flex: 1, minWidth: 120, flexDirection: 'row-reverse', alignItems: 'center', gap: space.sm },
     barNameText: { flex: 1, color: c.text, fontSize: typeScale.body, textAlign: 'right' },
@@ -518,8 +518,8 @@ function makeStyles(c: ThemeColors) {
     // العمود بيبدأ من اليمين (RTL)
     barTrack: { height: 6, borderRadius: radius.pill, backgroundColor: c.border, flexDirection: 'row-reverse', overflow: 'hidden' },
     barFill: { height: '100%', borderRadius: radius.pill },
-    trendRow: { flexDirection: 'row-reverse', gap: 6, marginTop: 8, marginBottom: 6 },
-    trendCol: { flex: 1, alignItems: 'center', gap: 4, flexDirection: 'column-reverse' },
+    trendRow: { flexDirection: 'row-reverse', gap: space.xs, marginTop: space.sm, marginBottom: space.xs },
+    trendCol: { flex: 1, alignItems: 'center', gap: space.xxs, flexDirection: 'column-reverse' },
     // العمود بيطلع من تحت
     trendTrack: { height: TREND_TRACK_H, width: '70%', justifyContent: 'flex-end', borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: c.surface2 },
     // اللون على العمود نفسه: accentText مش accent — الدهبي الفاتح على surface2 في الثيم الفاتح 1.8:1، تحت 3:1 بتاع الرسوم (a11y-architect).
@@ -527,7 +527,7 @@ function makeStyles(c: ThemeColors) {
     // الأجزاء من تحت لفوق والأكبر تحت، و2 فاصل بلون المسار بين كل جزء والتاني
     trendFill: { width: '100%', borderTopLeftRadius: radius.xxs, borderTopRightRadius: radius.xxs, overflow: 'hidden' },
     // الفاصل 2 شفاف: بيبان بلون خلفية الشاشة (c.bg) اللي ورا المسار الشفاف (مفيش صندوق)
-    trendInner: { flex: 1, flexDirection: 'column-reverse', gap: 2 },
+    trendInner: { flex: 1, flexDirection: 'column-reverse', gap: space.hair },
     trendSegment: { minHeight: 2 },
     // alignSelf: من غيره عرض النص بيتحسب على قده والتصغير مبيشتغلش
     trendLabel: { color: c.textSecondary, opacity: 0.85, fontSize: typeScale.caption, textAlign: 'center', alignSelf: 'stretch' },

@@ -17,7 +17,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/AppText';
 import { ScreenTitle } from '@/components/ScreenTitle';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { radius, space, typeScale } from '@/lib/tokens';
+import { radius, space, typeScale, scrollEndPad } from '@/lib/tokens';
 import { PressableScale } from '@/components/PressableScale';
 
 /**
@@ -215,8 +215,8 @@ function DevSeed() {
 function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    content: { padding: 16, paddingBottom: 40 },
-    headerRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 },
+    content: { padding: space.xxl, paddingBottom: scrollEndPad },
+    headerRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.xl },
     card: { backgroundColor: c.surface, borderRadius: radius.lg, padding: space.xxl, borderWidth: 1, borderColor: c.border, marginBottom: space.xxl },
     label: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'right', marginTop: space.xs },
     value: { color: c.text, fontSize: typeScale.body, textAlign: 'right' },

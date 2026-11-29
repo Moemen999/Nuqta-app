@@ -2,7 +2,7 @@ import { Money } from '@/components/Money';
 import { ProgressRing } from '@/components/ProgressRing';
 import FoldedSection from '@/components/FoldedSection';
 import { categoriesPhrase } from '@/lib/archiving';
-import { cardElevation, MIN_TOUCH, categoryIconSize, radius, space, typeScale, leading } from '@/lib/tokens';
+import { cardElevation, MIN_TOUCH, categoryIconSize, radius, space, typeScale, leading, scrollEndPad } from '@/lib/tokens';
 import { CategoryIcon, categoryInlineRow } from '@/components/CategoryIcon';
 import { useChartColors } from '@/hooks/use-chart-colors';
 
@@ -122,7 +122,7 @@ export default function BudgetView() {
         {...fabScroll.scrollProps}
         keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
         <Text style={styles.title} accessibilityRole="header">الميزانية الشهرية</Text>
-        {transfersStatus === 'failed' && <TransfersFailedNote testID="budget_transfers_failed" style={{ marginTop: -8, marginBottom: 12 }} />}
+        {transfersStatus === 'failed' && <TransfersFailedNote testID="budget_transfers_failed" style={{ marginTop: -8, marginBottom: space.lg }} />}
         {budgetsFailed && <Text testID="budget_load_error" style={styles.loadError}>{BUDGETS_LOAD_ERROR}</Text>}
 
         <View style={styles.totalCard}>
@@ -253,7 +253,7 @@ export default function BudgetView() {
 function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    content: { padding: 16, paddingBottom: 40 },
+    content: { padding: space.xxl, paddingBottom: scrollEndPad },
     title: { color: c.text, fontSize: typeScale.title, fontWeight: '700', textAlign: 'right', marginBottom: space.xxl },
     totalCard: { backgroundColor: c.surface, borderRadius: radius.xl, padding: space.xxl, marginBottom: space.xxxl, ...cardElevation(c) },
     totalLabel: { color: c.text, fontSize: typeScale.body, fontWeight: '700' },
@@ -265,7 +265,7 @@ function makeStyles(c: ThemeColors) {
     heroOf: { color: c.textSecondary, fontSize: typeScale.body },
     sectionTitle: { color: c.text, fontSize: typeScale.title, fontWeight: '700', textAlign: 'right', marginBottom: space.md },
     card: { backgroundColor: c.surface, borderRadius: radius.xl, padding: space.xxl, marginBottom: space.md, ...cardElevation(c) },
-    head: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+    head: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
     name: { color: c.text, fontSize: typeScale.body, fontWeight: '500', flexShrink: 1 },
     // عرض أدنى مش ثابت (a11y-architect): الخط الكبير كان بيقص الرقم في 110
     input: { minWidth: 110, maxWidth: '50%', flexShrink: 1, minHeight: MIN_TOUCH, backgroundColor: c.surface2, borderWidth: 1.5, borderColor: c.controlEdge, borderRadius: radius.sm, color: c.text, paddingHorizontal: space.md, fontSize: typeScale.body },

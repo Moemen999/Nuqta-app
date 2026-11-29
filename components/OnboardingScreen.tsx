@@ -103,16 +103,16 @@ export default function OnboardingScreen({ onDone }: { onDone: () => void }) {
 
 function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: c.bg, paddingHorizontal: 24 },
-    skipBtn: { alignSelf: 'flex-start', padding: 8, minHeight: MIN_TOUCH, justifyContent: 'center' },
+    container: { flex: 1, backgroundColor: c.bg, paddingHorizontal: space.huge },
+    skipBtn: { alignSelf: 'flex-start', padding: space.sm, minHeight: MIN_TOUCH, justifyContent: 'center' },
     skipText: { color: c.textMuted, fontSize: typeScale.body },
     slideArea: { flexGrow: 1, alignItems: 'center', justifyContent: 'center' },
     iconWrap: { marginBottom: heroIconGap },
     title: { color: c.text, fontSize: typeScale.figure, fontWeight: '700', textAlign: 'center', marginBottom: space.xl },
     body: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'center', lineHeight: leading.loose },
-    dotsRow: { flexDirection: 'row-reverse', gap: 6, justifyContent: 'center', marginBottom: 24 },
+    dotsRow: { flexDirection: 'row-reverse', gap: space.xs, justifyContent: 'center', marginBottom: space.huge },
     dot: { height: 8, borderRadius: radius.pill },
-    actions: { flexDirection: 'row-reverse', gap: 10 },
+    actions: { flexDirection: 'row-reverse', gap: space.md },
     backBtn: { flex: 1, borderWidth: 1, borderColor: c.borderStrong, borderRadius: radius.lg, alignItems: 'center', paddingVertical: space.xl },
     nextBtn: { flex: 2, backgroundColor: c.accent, borderRadius: radius.lg, alignItems: 'center', paddingVertical: space.xl },
   });

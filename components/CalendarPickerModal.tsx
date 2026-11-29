@@ -1,6 +1,6 @@
 import { useTheme, type ThemeColors } from '@/context/ThemeContext';
 import { selectionA11y } from '@/lib/selection';
-import { MIN_TOUCH, overlayCenteredStyle, radius, glyphSize, typeScale } from '@/lib/tokens';
+import { MIN_TOUCH, overlayCenteredStyle, radius, glyphSize, typeScale, space } from '@/lib/tokens';
 // اسم اليوم كامل لقارئ الشاشة («الأربع، 11 نوفمبر 2026») — نفس قايمة الدخل الثابت، عشان الاتنين ميختلفوش
 import { MONTH_NAMES } from '@/lib/dateText';
 import { WEEKDAY_NAMES } from '@/lib/recurringIncome';
@@ -206,18 +206,18 @@ function makeStyles(c: ThemeColors) {
     overlay: overlayCenteredStyle,
     // أقصى عرض: الخانة طولها ثابت، فعلى تابلت أو موبايل بيتفرد كانت هتبقى شريط عريض (visual-identity-reviewer)
     // عرض الخانة ≥ 44 (الميزة 8): 94% وحواف جنب 12 ← على موبايل 360 الخانة ~44.9 (كانت ~40.7 بـ88% و16)
-    card: { backgroundColor: c.surface, borderRadius: radius.xl, paddingVertical: 16, paddingHorizontal: 12, width: '94%', maxWidth: 360, borderWidth: 1, borderColor: c.borderStrong },
-    titleRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 },
+    card: { backgroundColor: c.surface, borderRadius: radius.xl, paddingVertical: space.xxl, paddingHorizontal: space.lg, width: '94%', maxWidth: 360, borderWidth: 1, borderColor: c.borderStrong },
+    titleRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.sm },
     title: { color: c.text, fontSize: typeScale.body, fontWeight: '700', textAlign: 'right' },
     closeBtn: { minWidth: MIN_TOUCH, minHeight: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
     closeText: { color: c.textSecondary, fontSize: typeScale.body },
-    header: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 },
+    header: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.xl },
     navBtn: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, backgroundColor: c.surface2, alignItems: 'center', justifyContent: 'center' },
     navText: { color: c.text, fontSize: glyphSize.chevron },
-    labelRow: { flexDirection: 'row-reverse', gap: 10 },
+    labelRow: { flexDirection: 'row-reverse', gap: space.md },
     labelBtn: { minWidth: MIN_TOUCH, minHeight: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
     label: { color: c.accentText, fontSize: typeScale.body, fontWeight: '700' },
-    weekRow: { flexDirection: 'row-reverse', marginBottom: 6 },
+    weekRow: { flexDirection: 'row-reverse', marginBottom: space.xs },
     weekday: { flex: 1, textAlign: 'center', color: c.textSecondary, fontSize: typeScale.caption },
     grid: { flexDirection: 'row-reverse', flexWrap: 'wrap' },
     // طول ثابت مش `aspectRatio`: مع عرض بالنسبة جوه صف بيلف، أندرويد كان بيحسب الطول من غير ما يعيد

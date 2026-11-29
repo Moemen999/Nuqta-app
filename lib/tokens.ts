@@ -50,6 +50,8 @@ export const leading = {
 
 /** مقاس المسافات (gap / padding / margin) */
 export const space = {
+  /** إزاحة سطر تحت سطر (عنوان فرعي، أيقونة جنب نص) */
+  hair: 2,
   xxs: 4,
   xs: 6,
   sm: 8,
@@ -60,6 +62,11 @@ export const space = {
   xxxl: 20,
   huge: 24,
 } as const;
+
+/** آخر محتوى شاشة قابلة للتمرير: فاضي تحت آخر عنصر عشان ميلزقش في التابات */
+export const scrollEndPad = 40;
+/** آخر محتوى الرئيسية: أكبر عشان الزرار العايم "+" ميغطيش آخر عملية */
+export const fabClearance = 120;
 
 /** مقاس دايرة أيقونة الفئة (`CategoryIcon`): شريحة فلتر / صف قايمة / عمود تقرير */
 export const categoryIconSize = { chip: 22, row: 24, bar: 28 } as const;

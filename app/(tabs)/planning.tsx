@@ -9,6 +9,7 @@ import IncomesView from '@/components/IncomesView';
 import ShakhbataView from '@/components/ShakhbataView';
 import { useTheme, type ThemeColors } from '@/context/ThemeContext';
 import { useFabScroll } from '@/context/FabScrollContext';
+import { space } from '@/lib/tokens';
 
 type Section = PlanningSection;
 
@@ -42,6 +43,6 @@ export default function PlanningScreen() {
 function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    switcher: { marginHorizontal: 16, marginBottom: 8 },
+    switcher: { marginHorizontal: space.xxl, marginBottom: space.sm },
   });
 }

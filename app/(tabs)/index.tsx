@@ -3,7 +3,7 @@ import { Money } from '@/components/Money';
 import AttentionSheet from '@/components/AttentionSheet';
 import { buildAttentionItems } from '@/lib/homeAttention';
 import { VERIFY_SPAM_HINT, useEmailVerification } from '@/lib/useEmailVerification';
-import { cardElevation, MIN_TOUCH, categoryIconSize, radius, space, typeScale, heroIconGap, heroIconSize, leading } from '@/lib/tokens';
+import { cardElevation, MIN_TOUCH, categoryIconSize, radius, space, typeScale, heroIconGap, heroIconSize, leading, fabClearance } from '@/lib/tokens';
 import { IncomeAutoNotices } from '@/components/IncomeHomeCards';
 import { ChargeAutoNotices } from '@/components/ChargeHomeCards';
 import PendingSummary from '@/components/PendingSheet';
@@ -515,23 +515,23 @@ export { VERIFY_SPAM_HINT };
 function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    fixedTop: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 6 },
+    fixedTop: { paddingHorizontal: space.xxl, paddingTop: space.xxl, paddingBottom: space.xs },
     scrollArea: { flex: 1 },
     // 120 مش 40: الزرار العايم (54 على bottom 90) بيغطي ~85–95 من آخر السكرول،
     // فآخر عملية مكانتش بتقدر تطلع من تحته (a11y-architect). والزرار ظاهر دايمًا
     // (2026-09-29)، فالمسافة دي هي اللي بتضمن إن أي حاجة تحته تتسكرول من تحته:
     // لو المحتوى أقصر من الشاشة، آخره بيقف فوق الزرار
-    scrollContent: { paddingHorizontal: 16, paddingBottom: 120 },
+    scrollContent: { paddingHorizontal: space.xxl, paddingBottom: fabClearance },
     // دراسة الشكل خطوة 2 (قرار مؤمن 2026-11-06): الرصيد رقم بطل واحد، حدود أقل، والمقاسات من `typeScale` بس
     balanceCard: { backgroundColor: c.surface, borderRadius: radius.xl, padding: space.xxxl, ...cardElevation(c) },
     balanceHeadRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between' },
-    eyeBtn: { padding: 4 },
+    eyeBtn: { padding: space.xxs },
     balanceLabel: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'right' },
     // gap بدل مسافة جوه النص: المسافة القديمة كانت بحجم الرقم (30) مش العملة (14)
-    balanceValueRow: { marginTop: 4 },
+    balanceValueRow: { marginTop: space.xxs },
     balanceValue: { flexShrink: 1, color: c.text, fontSize: typeScale.hero, fontWeight: '700', textAlign: 'right' },
     // مكان الرقم لما مش مضمون (بنحمّل / مقدرناش نجيب) — مش بحجم الرقم البطل: ده مش رقم
-    heroStatus: { color: c.textSecondary, fontSize: typeScale.title, fontWeight: '700', textAlign: 'right', marginTop: 4 },
+    heroStatus: { color: c.textSecondary, fontSize: typeScale.title, fontWeight: '700', textAlign: 'right', marginTop: space.xxs },
     // المحافظ من غير خلفية لكل واحدة — النقطة الملوّنة والمسافة بيفصلوا
     walletsRow: { flexDirection: 'row-reverse', flexWrap: 'wrap', columnGap: space.xxl, rowGap: space.sm, marginTop: space.xxl },
     walletChip: { flexDirection: 'row-reverse', alignItems: 'center', gap: space.xs },
@@ -545,11 +545,11 @@ function makeStyles(c: ThemeColors) {
     bannerDanger: { borderColor: c.danger },
     bannerWarn: { borderColor: c.accentText },
     // بانر فيه ✕: النص يمين والـ✕ شمال (RTL)
-    bannerRow: { flexDirection: 'row-reverse', alignItems: 'flex-start', gap: 8 },
+    bannerRow: { flexDirection: 'row-reverse', alignItems: 'flex-start', gap: space.sm },
     bannerFlex: { flex: 1 },
     bannerText: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'right', lineHeight: leading.body },
     // هدف لمس 44 (a11y-architect): "كمّل المسح" هو المخرج الوحيد من بانر من غير ✕، و"ابعت رسالة التأكيد تاني" بيستفيد كمان
-    bannerAction: { alignSelf: 'flex-end', marginTop: 6, minHeight: MIN_TOUCH, justifyContent: 'center' },
+    bannerAction: { alignSelf: 'flex-end', marginTop: space.xs, minHeight: MIN_TOUCH, justifyContent: 'center' },
     bannerActionText: { color: c.accentText, fontSize: typeScale.body, fontWeight: '700', textDecorationLine: 'underline' },
     sectionTitle: { color: c.text, fontSize: typeScale.title, fontWeight: '700', textAlign: 'right', marginTop: space.xxl, marginBottom: space.sm },
     emptyState: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'center', paddingVertical: space.xxxl },
@@ -562,7 +562,7 @@ function makeStyles(c: ThemeColors) {
     noWalletsBody: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'center', lineHeight: leading.body },
     noWalletsBtn: {
       backgroundColor: c.accent, borderRadius: radius.lg, minHeight: MIN_TOUCH + 4, paddingHorizontal: 28,
-      alignItems: 'center', justifyContent: 'center', marginTop: 6, alignSelf: 'stretch',
+      alignItems: 'center', justifyContent: 'center', marginTop: space.xs, alignSelf: 'stretch',
     },
     noWalletsBtnText: { color: c.onAccent, fontSize: typeScale.title, fontWeight: '700' },
     txCard: { backgroundColor: c.surface, borderRadius: radius.xl, paddingHorizontal: space.xxl, ...cardElevation(c) },
@@ -576,9 +576,9 @@ function makeStyles(c: ThemeColors) {
     txMid: { flex: 1 },
     txTitleRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: space.sm },
     txTitle: { color: c.text, fontSize: typeScale.body, fontWeight: '500', textAlign: 'right' },
-    txSub: { color: c.textSecondary, fontSize: typeScale.caption, marginTop: 2, textAlign: 'right' },
+    txSub: { color: c.textSecondary, fontSize: typeScale.caption, marginTop: space.hair, textAlign: 'right' },
     txRight: { alignItems: 'flex-start' },
     txAmount: { fontSize: typeScale.body, fontWeight: '700' },
-    txDate: { color: c.textMuted, fontSize: typeScale.caption, marginTop: 2 },
+    txDate: { color: c.textMuted, fontSize: typeScale.caption, marginTop: space.hair },
   });
 }

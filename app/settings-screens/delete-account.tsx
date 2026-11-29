@@ -221,7 +221,7 @@ export default function DeleteAccountScreen() {
 const makeStyles = (c: ThemeColors, bottomInset: number) =>
   StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    content: { padding: space.xxl, paddingBottom: 24 },
+    content: { padding: space.xxl, paddingBottom: space.huge },
     // نفس رأس feedback.tsx وlock.tsx (visual-identity-reviewer)
     headerRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.xl },
     card: { backgroundColor: c.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: c.dangerBorder, padding: space.xl, gap: space.sm },

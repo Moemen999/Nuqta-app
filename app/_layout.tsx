@@ -27,7 +27,7 @@ import { DataProvider, useData } from '@/context/DataContext';
 import { NotificationsProvider } from '@/context/NotificationsContext';
 import { PrivacyProvider } from '@/context/PrivacyContext';
 import { ThemeProvider, useTheme } from '@/context/ThemeContext';
-import { typeScale } from '@/lib/tokens';
+import { typeScale, space } from '@/lib/tokens';
 
 // الـsplash يفضل لحد ما يبقى فيه حاجة تتعرض، والحزام (5 ثواني) بيبدأ من هنا —
 // برّه أي كومبوننت، عشان يشتغل حتى لو الخطوط علّقت (lib/splash.ts)
@@ -41,7 +41,7 @@ export const unstable_settings = {
 function SetupChecking() {
   const { colors } = useTheme();
   return (
-    <View style={{ flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center', gap: 12 }}
+    <View style={{ flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center', gap: space.lg }}
       accessibilityLiveRegion="polite">
       <ActivityIndicator color={colors.accent} size="large" />
       <Text style={{ color: colors.textSecondary, fontSize: typeScale.body }}>بنتأكد من حسابك…</Text>
