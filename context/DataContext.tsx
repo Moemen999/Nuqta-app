@@ -1869,7 +1869,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         // الـcommit وصل والرد ضاع ← اتعمل فعلاً
         if (landed(snap.exists() ? snap.data() as Record<string, unknown> : undefined)) return { outcome: 'done' };
         noteAtomicFailure(label, e);
-        return { outcome: (e as { code?: string })?.code === 'unavailable' ? 'no-connection' : 'failed' };
+        return { outcome: isConnectivityError(e) ? 'no-connection' : 'failed' };
       } catch (checkError) {
         console.warn('[wallet] landed check failed', op, (checkError as { code?: string })?.code ?? 'timeout');
         noteAtomicFailure(label, e);
@@ -3749,7 +3749,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         // الـcommit وصل والرد ضاع ← اتمسح (الاشتراك وعملياته في نفس الذرة)
         if (!snap.exists()) return { outcome: 'done' };
         noteAtomicFailure('حذف الاشتراك', e);
-        return { outcome: 'blocked', ...((e as { code?: string })?.code === 'unavailable' ? NO_CONNECTION_DELETE_BLOCK_SUBSCRIPTION : FAILED_DELETE_BLOCK_SUBSCRIPTION) };
+        return { outcome: 'blocked', ...(isConnectivityError(e) ? NO_CONNECTION_DELETE_BLOCK_SUBSCRIPTION : FAILED_DELETE_BLOCK_SUBSCRIPTION) };
       } catch (checkError) {
         console.warn('[subscription] delete landed check failed', (checkError as { code?: string })?.code ?? 'timeout');
         noteAtomicFailure('حذف الاشتراك', e);

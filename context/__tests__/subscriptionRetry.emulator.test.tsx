@@ -1,3 +1,4 @@
+import { NO_CONNECTION_DELETE_BLOCK_SUBSCRIPTION } from '@/lib/archiving';
 import { arrayRemove, collection, deleteField, doc, getDocFromServer, getDocsFromServer, runTransaction, setDoc, updateDoc } from 'firebase/firestore';
 import { db } from '@/firebaseConfig';
 import { gamiyaTxId, subscriptionTxId } from '@/lib/autoCharge';
@@ -409,11 +410,12 @@ describe('9.5-3: مسح الاشتراك ذرة من السيرفر', () => {
     expect((await actualFs.getDocFromServer(userDoc('subscriptions', id))).exists()).toBe(true);
   });
 
-  it('ما وصلش وسؤال السيرفر كمان فشل ← uncertain (مش «اتمسح» ولا «ما اتمسحش»)', async () => {
+  // 2026-11-29 (قرار مؤمن): الذرة فشلت قبل ما توصل للمسح ← أكيد ما اتمسحش ← «مفيش نت» مش «مش متأكدين». حالة «اتبعتت والرد ضاع» في atomicReadPhaseOffline
+  it('ما وصلش للمسح وسؤال السيرفر كمان فشل ← «مفيش نت» (مش «مش متأكدين»)، والاشتراك لسه موجود', async () => {
     const { id } = await makeSub();
     failWithoutLanding();
     serverCheckFails();
-    expect(await harness.api().deleteSubscription(id)).toMatchObject({ outcome: 'blocked', reason: 'uncertain' });
+    expect(await harness.api().deleteSubscription(id)).toMatchObject({ outcome: 'blocked', ...NO_CONNECTION_DELETE_BLOCK_SUBSCRIPTION });
     serverGetMock.mockImplementation((...args: unknown[]) => (actualFs.getDocFromServer as (...a: unknown[]) => unknown)(...args));
     expect((await actualFs.getDocFromServer(userDoc('subscriptions', id))).exists()).toBe(true);
   });
