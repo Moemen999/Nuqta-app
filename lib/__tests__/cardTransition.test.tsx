@@ -61,7 +61,16 @@ describe('جرد: الكروت والبانرات بتتحرّك', () => {
     ['app/(tabs)/index.tsx', 'home_outbox_line"', 'home_outbox_line'],
     ['app/(tabs)/index.tsx', 'home_banner_broken_tx"', 'home_banner_broken_tx'],
     ['app/(tabs)/index.tsx', 'home_banner_broken_wallet_${w.id}', 'home_banner_broken_wallet_'],
+    ['components/PendingSheet.tsx', 'home_pending_row"', 'home_pending_row'],
   ];
+  // اللي مالهوش testID على نفس سطر الغلاف: `<CardTransition>` لازم يبقى السطر اللي قبل العنصر على طول
+  const wrapped: [string, RegExp, number][] = [
+    ['app/(tabs)/index.tsx', /<CardTransition>\s*\n\s*<MonthSummaryCard/g, 1],
+    ['components/AttentionSheet.tsx', /<CardTransition>\s*\n\s*(<View testID=\{LINE_TEST_ID\}|<PressableScale\s*\n\s*testID=\{LINE_TEST_ID\})/g, 2],
+  ];
+  it.each(wrapped)('%s — ملفوف (%s)', (file, re, count) => {
+    expect(read(file).match(re)?.length ?? 0).toBe(count);
+  });
   it.each(cases)('%s — %s', (file, needle, label) => {
     const lines = read(file).split('\n');
     const line = lines.find((l) => l.includes(`testID=`) && l.includes(needle) && /<(CardTransition|View)\b/.test(l));

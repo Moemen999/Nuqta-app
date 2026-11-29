@@ -1,5 +1,6 @@
 import DismissButton from '@/components/DismissButton';
 import { TransfersFailedNote } from '@/components/SpendStatus';
+import { CardTransition } from '@/components/CardTransition';
 import { useTheme, type ThemeColors } from '@/context/ThemeContext';
 import { ATTENTION_LINE_HINT, ATTENTION_ROUTE_HINT, attentionSummaryPhrase } from '@/lib/attentionSummary';
 import { DISMISSED_ANNOUNCEMENT, DISMISS_HINT, dismissLabel } from '@/lib/bannerDismiss';
@@ -93,7 +94,7 @@ export default function AttentionSheet({ items, email, loadWindowPassed, transfe
     <>
       {/* الشيت مفتوح وفاضل عنصر واحد (بعد ✕): السطر الفردي مبيتعرضش ورا الشيت — الصف جوه الشيت هو اللي بيتعرض، من غير testID مكرر */}
       {single && open ? null : single ? (
-        <>
+        <CardTransition>
           <View testID={LINE_TEST_ID} style={[styles.singleRow, { borderColor: barColor(single.tone) }]}>
             {/* الـ✕ أخ للجزء اللي بيتداس مش جوّاه: زرار جوه زرار قارئ الشاشة مبيوصلوش */}
             {single.route ? (
@@ -109,18 +110,20 @@ export default function AttentionSheet({ items, email, loadWindowPassed, transfe
             {dismissBtn(single, `attention_dismiss_${single.id}`)}
           </View>
           {single.kind === 'budget' && transfersFailed && failedNote}
-        </>
+        </CardTransition>
       ) : (
-        <PressableScale
-          testID={LINE_TEST_ID}
-          style={styles.line}
-          onPress={() => setOpen(true)}
-          accessibilityRole="button"
-          accessibilityLabel={phrase}
-          accessibilityHint={ATTENTION_LINE_HINT}>
-          <Text style={[styles.lineText, { color: colors.text, fontWeight: '700' }]}>{phrase}</Text>
-          <Text style={styles.chevron} accessible={false}>‹</Text>
-        </PressableScale>
+        <CardTransition>
+          <PressableScale
+            testID={LINE_TEST_ID}
+            style={styles.line}
+            onPress={() => setOpen(true)}
+            accessibilityRole="button"
+            accessibilityLabel={phrase}
+            accessibilityHint={ATTENTION_LINE_HINT}>
+            <Text style={[styles.lineText, { color: colors.text, fontWeight: '700' }]}>{phrase}</Text>
+            <Text style={styles.chevron} accessible={false}>‹</Text>
+          </PressableScale>
+        </CardTransition>
       )}
 
       <Modal visible={open} transparent animationType="slide" onRequestClose={() => setOpen(false)}>

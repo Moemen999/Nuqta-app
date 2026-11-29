@@ -1,5 +1,6 @@
 import ChargeHomeCards, { usePendingCharges } from '@/components/ChargeHomeCards';
 import IncomeHomeCards, { usePendingIncomes } from '@/components/IncomeHomeCards';
+import { CardTransition } from '@/components/CardTransition';
 import { useTheme, type ThemeColors } from '@/context/ThemeContext';
 import { pendingSummaryPhrase } from '@/lib/pendingSummary';
 import DismissButton from '@/components/DismissButton';
@@ -75,7 +76,7 @@ export default function PendingSummary() {
 
   return (
     <>
-      <View testID="home_pending_row" style={styles.lineRow}>
+      <CardTransition testID="home_pending_row" style={styles.lineRow}>
       <PressableScale
         testID="home_pending_summary"
         style={[styles.line, styles.lineFlex]}
@@ -88,7 +89,7 @@ export default function PendingSummary() {
       </PressableScale>
       <DismissButton testID="home_pending_dismiss" onPress={() => dismiss('pending', dismissKey)} hint={DISMISS_HINT}
         label={dismissLabel('pending')} announce={DISMISSED_ANNOUNCEMENT} />
-      </View>
+      </CardTransition>
 
       <Modal visible={open} transparent animationType="slide" onRequestClose={() => setOpen(false)}>
         <View style={styles.overlay}>

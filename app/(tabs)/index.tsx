@@ -307,11 +307,13 @@ function HomeScreen() {
         {/* كارت الشهر: أول حاجة في التمرير تحت الرصيد الثابت. testID مش `home_banner_` (البانرات كلها ليها ✕ — homeBannerOrder). دوسة ← التقارير
             على «الشهر ده» من غير فلتر فئات: طلب لمرة واحدة (`lib/reportsRequest.ts`) + فتح التاب من غير باراميترز */}
         {!monthCardHidden && (
+          <CardTransition>
           <MonthSummaryCard
             testID="home_month_card"
             state={monthCardState}
             onPress={() => { requestReports({ preset: 'thisMonth', clearFilter: true }); router.push('/(tabs)/reports'); }}
           />
+          </CardTransition>
         )}
         {/* الترتيب (قرار مؤمن 2026-11-13، بيعدّل 2026-10-28): الرصيد ثابت فوق، وبعده كارت الشهر، وبعده نوعين بس بيبانوا
             كبانرات لوحدهم: (1) "الأرقام ممكن تكون غلط" بالترتيب (مسح الحساب ما خلصش، كاش قديم، مفيش نت، "الأرقام ممكن تكون
