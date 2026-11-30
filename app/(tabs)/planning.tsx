@@ -9,6 +9,7 @@ import IncomesView from '@/components/IncomesView';
 import ShakhbataView from '@/components/ShakhbataView';
 import { useTheme, type ThemeColors } from '@/context/ThemeContext';
 import { useFabScroll } from '@/context/FabScrollContext';
+import { space } from '@/lib/tokens';
 
 type Section = PlanningSection;
 
@@ -27,7 +28,7 @@ export default function PlanningScreen() {
   }, []));
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 16 }]}>
+    <View style={[styles.container, { paddingTop: insets.top + space.xxl }]}>
       <SegmentedControl style={styles.switcher} value={section} onChange={changeSection} segments={[
         { key: 'budget', label: 'الميزانية', testID: 'planning_tab_budget' },
         { key: 'shakhbata', label: 'توزيع الدخل', testID: 'planning_tab_shakhbata' },
@@ -42,6 +43,6 @@ export default function PlanningScreen() {
 function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    switcher: { marginHorizontal: 16, marginBottom: 8 },
+    switcher: { marginHorizontal: space.xxl, marginBottom: space.sm },
   });
 }

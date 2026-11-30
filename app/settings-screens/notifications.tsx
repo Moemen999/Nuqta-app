@@ -16,7 +16,7 @@ import { Text } from '@/components/AppText';
 import CountedText from '@/components/CountedText';
 import { ScreenTitle } from '@/components/ScreenTitle';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { cardElevation, typeScale, radius, space, leading } from '@/lib/tokens';
+import { cardElevation, typeScale, radius, space, leading, scrollEndPad } from '@/lib/tokens';
 import { PressableScale } from '@/components/PressableScale';
 
 export const PERMISSION_DENIED_TITLE = 'الإشعارات مقفولة من الموبايل';
@@ -127,7 +127,7 @@ export default function NotificationsScreen() {
   return (
     <ScrollView
       style={styles.container}
-      contentContainerStyle={[styles.content, { paddingTop: insets.top + 16 }]}
+      contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xxl }]}
       keyboardShouldPersistTaps="handled">
       <View style={styles.headerRow}>
         <BackButton />
@@ -274,11 +274,11 @@ export default function NotificationsScreen() {
 function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    content: { padding: space.xxl, paddingBottom: 40 },
+    content: { padding: space.xxl, paddingBottom: scrollEndPad },
     headerRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.xl },
     switchRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: space.lg },
     switchLabel: { color: c.text, fontSize: typeScale.body, fontWeight: '700', textAlign: 'right' },
-    status: { color: c.textSecondary, fontSize: typeScale.caption, textAlign: 'right', marginTop: 2 },
+    status: { color: c.textSecondary, fontSize: typeScale.caption, textAlign: 'right', marginTop: space.hair },
     hint: { color: c.textMuted, fontSize: typeScale.caption, textAlign: 'right', marginTop: 3, lineHeight: leading.caption },
     card: { backgroundColor: c.surface, borderRadius: radius.lg, padding: space.xl, marginTop: 18, ...cardElevation(c) },
     row: { flexDirection: 'row-reverse', gap: space.sm, marginTop: space.sm },

@@ -61,7 +61,7 @@ export default function FeedbackScreen() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView
         style={styles.container}
-        contentContainerStyle={[styles.content, { paddingTop: insets.top + 16 }]}
+        contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xxl }]}
         keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
         <View style={styles.headerRow}>
           <BackButton />
@@ -125,7 +125,7 @@ export default function FeedbackScreen() {
 function makeStyles(c: ThemeColors, bottomInset: number) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    content: { padding: space.xxl, paddingBottom: 24 },
+    content: { padding: space.xxl, paddingBottom: space.huge },
     headerRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.xl },
     label: { color: c.textSecondary, fontSize: typeScale.caption, textAlign: 'right', marginTop: space.xl, marginBottom: space.sm },
     chipRow: { flexDirection: 'row-reverse', flexWrap: 'wrap', gap: space.sm },

@@ -223,12 +223,12 @@ export function mapError(code: string) {
 function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
     flex: { flex: 1, backgroundColor: c.bg },
-    container: { flexGrow: 1, backgroundColor: c.bg, justifyContent: 'center', paddingHorizontal: 24, paddingVertical: 40, gap: 12 },
-    title: { color: c.accentText, fontSize: glyphSize.logo, fontWeight: '700', textAlign: 'center', marginBottom: 2 },
+    container: { flexGrow: 1, backgroundColor: c.bg, justifyContent: 'center', paddingHorizontal: space.huge, paddingVertical: 40, gap: space.lg },
+    title: { color: c.accentText, fontSize: glyphSize.logo, fontWeight: '700', textAlign: 'center', marginBottom: space.hair },
     tagline: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'center', marginBottom: 18 },
     subtitle: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'center', marginBottom: space.xxs },
     googleBtn: { backgroundColor: c.surface2, borderWidth: 1, borderColor: c.borderStrong, borderRadius: radius.md, paddingVertical: 13, alignItems: 'center', marginTop: space.md },
-    dividerRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginVertical: 4 },
+    dividerRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginVertical: space.xxs },
     dividerLine: { flex: 1, height: 1, backgroundColor: c.border },
     dividerText: { color: c.textMuted, fontSize: typeScale.caption },
     input: { backgroundColor: c.surface2, borderWidth: 1, borderColor: c.borderStrong, borderRadius: radius.md, color: c.text, paddingHorizontal: space.xl, paddingVertical: space.lg, fontSize: typeScale.body },

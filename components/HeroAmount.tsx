@@ -3,7 +3,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Text } from '@/components/AppText';
 import { useTheme, type ThemeColors } from '@/context/ThemeContext';
 import { CURRENCY } from '@/lib/money';
-import { typeScale } from '@/lib/tokens';
+import { typeScale, space } from '@/lib/tokens';
 
 /**
  * الرقم البطل + «ج.م» صغيرة وباهتة جنبه (شكل «إجمالي رصيدك»): نسخة واحدة للرئيسية والتقارير وكارت الشهر.
@@ -25,7 +25,7 @@ export function HeroAmount({ children, style, label, unitTestID }: { children: R
 
 function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
-    row: { flexDirection: 'row-reverse', alignItems: 'baseline', gap: 8 },
+    row: { flexDirection: 'row-reverse', alignItems: 'baseline', gap: space.sm },
     unit: { flexShrink: 0, fontSize: typeScale.body, color: c.textSecondary, fontWeight: '400' },
   });
 }

@@ -3,7 +3,8 @@ import { Money } from '@/components/Money';
 import AttentionSheet from '@/components/AttentionSheet';
 import { buildAttentionItems } from '@/lib/homeAttention';
 import { VERIFY_SPAM_HINT, useEmailVerification } from '@/lib/useEmailVerification';
-import { cardElevation, MIN_TOUCH, categoryIconSize, radius, space, typeScale, heroIconGap, heroIconSize, leading } from '@/lib/tokens';
+import { cardElevation, MIN_TOUCH, categoryIconSize, radius, space, typeScale, heroIconGap, heroIconSize, leading, fabClearance } from '@/lib/tokens';
+import { CardTransition, LayoutShift } from '@/components/CardTransition';
 import { IncomeAutoNotices } from '@/components/IncomeHomeCards';
 import { ChargeAutoNotices } from '@/components/ChargeHomeCards';
 import PendingSummary from '@/components/PendingSheet';
@@ -306,11 +307,13 @@ function HomeScreen() {
         {/* كارت الشهر: أول حاجة في التمرير تحت الرصيد الثابت. testID مش `home_banner_` (البانرات كلها ليها ✕ — homeBannerOrder). دوسة ← التقارير
             على «الشهر ده» من غير فلتر فئات: طلب لمرة واحدة (`lib/reportsRequest.ts`) + فتح التاب من غير باراميترز */}
         {!monthCardHidden && (
+          <CardTransition>
           <MonthSummaryCard
             testID="home_month_card"
             state={monthCardState}
             onPress={() => { requestReports({ preset: 'thisMonth', clearFilter: true }); router.push('/(tabs)/reports'); }}
           />
+          </CardTransition>
         )}
         {/* الترتيب (قرار مؤمن 2026-11-13، بيعدّل 2026-10-28): الرصيد ثابت فوق، وبعده كارت الشهر، وبعده نوعين بس بيبانوا
             كبانرات لوحدهم: (1) "الأرقام ممكن تكون غلط" بالترتيب (مسح الحساب ما خلصش، كاش قديم، مفيش نت، "الأرقام ممكن تكون
@@ -322,66 +325,66 @@ function HomeScreen() {
         {/* مسح الحساب بدأ ومخلصش ← بانر خطر **من غير ✕** (بحث rnd-researcher + قرار مؤمن 2026-11-03): حساب نص-ممسوح والتسجيل
             التلقائي واقف — لو اتقفل بـ✕ المستخدم كان هيعيش ببيانات ناقصة من غير ما يعرف. المخرج الوحيد: يكمّل المسح (أو يخرج) */}
         {deletionPending && (
-          <View testID="home_banner_delete_pending" style={[styles.banner, styles.bannerDanger]}
+          <CardTransition testID="home_banner_delete_pending" style={[styles.banner, styles.bannerDanger]}
             accessibilityRole="alert" accessibilityLiveRegion="polite">
             <Text style={[styles.bannerText, { color: colors.dangerText }]}>{DELETE_PENDING_TEXT}</Text>
             <PressableScale testID="home_delete_pending_go" onPress={() => router.push('/settings-screens/delete-account')}
               accessibilityRole="button" accessibilityHint="بيفتح شاشة مسح الحساب" style={styles.bannerAction}>
               <Text style={[styles.bannerActionText, { color: colors.dangerText }]}>كمّل المسح</Text>
             </PressableScale>
-          </View>
+          </CardTransition>
         )}
         {/* الأرقام اللي فوق قديمة ← بانر خطر **من غير ✕**: عمرها ما تتعرض من غير ما يبان (قرار مؤمن) */}
         {/* بعد مهلة التحميل بس، زي «مفيش نت» (offlineEmpty): الكاش بيتعرض في أول ثانية من كل فتح والنت شغال، والجملة
             «مفيش نت دلوقتي» كانت بتلمع أحمر غلط (اتشاف على الشاومي 2026-11-07). «(قديم)» جنب الإجمالي بيبان من الأول */}
         {coldShownFigures && loadWindowPassed && (
-          <View testID="home_banner_cold" style={[styles.banner, styles.bannerDanger, { minHeight: MIN_TOUCH }]}
+          <CardTransition testID="home_banner_cold" style={[styles.banner, styles.bannerDanger, { minHeight: MIN_TOUCH }]}
             accessibilityRole="alert" accessibilityLiveRegion="polite">
             <Text style={[styles.bannerText, { color: colors.dangerText }]}>{coldFiguresText(coldShownFigures.savedAt, formatTime)}</Text>
-          </View>
+          </CardTransition>
         )}
         {/* عمليات في الطابور المتشفّر ولسه ما اترفعتش (الميزة 7): بعد فتحة باردة من غير نت مش بتبان في «آخر العمليات»
             (الإعادة بتستنى السيرفر)، فالسطر ده من غير ✕ هو اللي بيقول إنها موجودة. بيستخبى وهي شغالة بس (M4، الجولة الأخيرة):
             النت شغال والإعادة وقفت ← المدخلات لسه هنا، والجملة من غير «نت» */}
         {!!outboxText && (
-          <View testID="home_outbox_line" style={[styles.banner, styles.bannerWarn]} accessibilityLiveRegion="polite">
+          <CardTransition testID="home_outbox_line" style={[styles.banner, styles.bannerWarn]} accessibilityLiveRegion="polite">
             <Text style={[styles.bannerText, { color: colors.accentText }]}>{outboxText}</Text>
-          </View>
+          </CardTransition>
         )}
         {offlineEmpty && !cold && !hidden('offline') && (
-          <View testID="home_banner_offline" style={[styles.banner, styles.bannerRow, styles.bannerWarn]} accessibilityLiveRegion="polite">
+          <CardTransition testID="home_banner_offline" style={[styles.banner, styles.bannerRow, styles.bannerWarn]} accessibilityLiveRegion="polite">
             <Text style={[styles.bannerText, styles.bannerFlex, { color: colors.accentText }]}>{OFFLINE_TEXT}</Text>
             <DismissButton testID="home_banner_dismiss_offline" onPress={() => dismiss('offline')} hint={DISMISS_HINT} label={dismissLabel('offline')} announce={DISMISSED_ANNOUNCEMENT} />
-          </View>
+          </CardTransition>
         )}
         {staleFigures && !hidden('stale') && (
-          <View testID="home_banner_stale" style={[styles.banner, styles.bannerRow, styles.bannerDanger]}
+          <CardTransition testID="home_banner_stale" style={[styles.banner, styles.bannerRow, styles.bannerDanger]}
             accessibilityRole="alert" accessibilityLiveRegion="polite">
             <Text style={[styles.bannerText, styles.bannerFlex, { color: colors.dangerText }]}>{STALE_FIGURES_TEXT}</Text>
             <DismissButton testID="home_banner_dismiss_stale" onPress={() => dismiss('stale')} hint={DISMISS_HINT} label={dismissLabel('stale')} announce={DISMISSED_ANNOUNCEMENT} />
-          </View>
+          </CardTransition>
         )}
         {/* بند B (قرار مؤمن 2026-11-06): عملية مستندها بايظ برّه كل حسبة ← الرصيد اللي فوق ناقصها، فلازم يبان. من غير ✕ */}
         {brokenTransactions.length > 0 && (
-          <View testID="home_banner_broken_tx" style={[styles.banner, styles.bannerDanger]}
+          <CardTransition testID="home_banner_broken_tx" style={[styles.banner, styles.bannerDanger]}
             accessibilityRole="alert" accessibilityLiveRegion="polite">
             <Text style={[styles.bannerText, { color: colors.dangerText }]}>{brokenTransactionsBannerText(brokenTransactions.length)}</Text>
             <PressableScale testID="home_broken_tx_go" onPress={() => router.push('/archive')}
               accessibilityRole="button" accessibilityHint="بيفتح الأرشيف" style={styles.bannerAction}>
               <Text style={[styles.bannerActionText, { color: colors.dangerText }]}>{BROKEN_TX_ACTION}</Text>
             </PressableScale>
-          </View>
+          </CardTransition>
         )}
         {/* المؤرشفة كمان (silent-failure-hunter): الرقم الغلط مبيبطلش يبقى غلط لما المحفظة تتأرشف */}
         {brokenWallets.map(w => (
-          <View key={w.id} testID={`home_banner_broken_wallet_${w.id}`} style={[styles.banner, styles.bannerDanger]}
+          <CardTransition key={w.id} testID={`home_banner_broken_wallet_${w.id}`} style={[styles.banner, styles.bannerDanger]}
             accessibilityRole="alert" accessibilityLiveRegion="polite">
             <Text style={[styles.bannerText, { color: colors.dangerText }]}>{w.archived ? brokenArchivedWalletBannerText(w.name) : brokenWalletBannerText(w.name)}</Text>
             <PressableScale testID={`home_broken_wallet_go_${w.id}`} onPress={() => router.push('/settings-screens/wallets')}
               accessibilityRole="button" accessibilityLabel={`${BROKEN_WALLET_ACTION} — ${w.name}`} style={styles.bannerAction}>
               <Text style={[styles.bannerActionText, { color: colors.dangerText }]}>{BROKEN_WALLET_ACTION}</Text>
             </PressableScale>
-          </View>
+          </CardTransition>
         ))}
         {noWallets && !cold && (
           <View testID="home_no_wallets" style={styles.noWallets}>
@@ -407,6 +410,8 @@ function HomeScreen() {
             يخلص، ميزانية فئة، اشتراك وقسط جمعية جايين (`AttentionSheet`). فوق آخر العمليات زي ما كانوا */}
         <AttentionSheet items={attentionItems} email={emailVerification} loadWindowPassed={loadWindowPassed}
           transfersFailed={transfersStatus === 'failed'} />
+        {/* آخر العمليات بيطلع مكانه براحة لما بانر/كارت فوقه يختفي (LayoutShift) */}
+        <LayoutShift>
         <Text testID="home_recent_title" style={styles.sectionTitle} accessibilityRole="header">آخر العمليات</Text>
         {/* قبل مهلة التحميل أو والعمليات لسه جاية ← ولا كلمة؛ وقعت ← ما وصلتش (مش «لسه ما سجلتش») — `recentEmptyText` */}
         {recent.length === 0 && !(coldShownFigures && coldShownFigures.recent.length > 0) && !!emptyRecentText && (
@@ -505,6 +510,7 @@ function HomeScreen() {
           </PressableScale>
         )}
         </View>
+        </LayoutShift>
       </ScrollView>
     </View>
   );
@@ -515,23 +521,23 @@ export { VERIFY_SPAM_HINT };
 function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    fixedTop: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 6 },
+    fixedTop: { paddingHorizontal: space.xxl, paddingTop: space.xxl, paddingBottom: space.xs },
     scrollArea: { flex: 1 },
     // 120 مش 40: الزرار العايم (54 على bottom 90) بيغطي ~85–95 من آخر السكرول،
     // فآخر عملية مكانتش بتقدر تطلع من تحته (a11y-architect). والزرار ظاهر دايمًا
     // (2026-09-29)، فالمسافة دي هي اللي بتضمن إن أي حاجة تحته تتسكرول من تحته:
     // لو المحتوى أقصر من الشاشة، آخره بيقف فوق الزرار
-    scrollContent: { paddingHorizontal: 16, paddingBottom: 120 },
+    scrollContent: { paddingHorizontal: space.xxl, paddingBottom: fabClearance },
     // دراسة الشكل خطوة 2 (قرار مؤمن 2026-11-06): الرصيد رقم بطل واحد، حدود أقل، والمقاسات من `typeScale` بس
     balanceCard: { backgroundColor: c.surface, borderRadius: radius.xl, padding: space.xxxl, ...cardElevation(c) },
     balanceHeadRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between' },
-    eyeBtn: { padding: 4 },
+    eyeBtn: { padding: space.xxs },
     balanceLabel: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'right' },
     // gap بدل مسافة جوه النص: المسافة القديمة كانت بحجم الرقم (30) مش العملة (14)
-    balanceValueRow: { marginTop: 4 },
+    balanceValueRow: { marginTop: space.xxs },
     balanceValue: { flexShrink: 1, color: c.text, fontSize: typeScale.hero, fontWeight: '700', textAlign: 'right' },
     // مكان الرقم لما مش مضمون (بنحمّل / مقدرناش نجيب) — مش بحجم الرقم البطل: ده مش رقم
-    heroStatus: { color: c.textSecondary, fontSize: typeScale.title, fontWeight: '700', textAlign: 'right', marginTop: 4 },
+    heroStatus: { color: c.textSecondary, fontSize: typeScale.title, fontWeight: '700', textAlign: 'right', marginTop: space.xxs },
     // المحافظ من غير خلفية لكل واحدة — النقطة الملوّنة والمسافة بيفصلوا
     walletsRow: { flexDirection: 'row-reverse', flexWrap: 'wrap', columnGap: space.xxl, rowGap: space.sm, marginTop: space.xxl },
     walletChip: { flexDirection: 'row-reverse', alignItems: 'center', gap: space.xs },
@@ -545,11 +551,11 @@ function makeStyles(c: ThemeColors) {
     bannerDanger: { borderColor: c.danger },
     bannerWarn: { borderColor: c.accentText },
     // بانر فيه ✕: النص يمين والـ✕ شمال (RTL)
-    bannerRow: { flexDirection: 'row-reverse', alignItems: 'flex-start', gap: 8 },
+    bannerRow: { flexDirection: 'row-reverse', alignItems: 'flex-start', gap: space.sm },
     bannerFlex: { flex: 1 },
     bannerText: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'right', lineHeight: leading.body },
     // هدف لمس 44 (a11y-architect): "كمّل المسح" هو المخرج الوحيد من بانر من غير ✕، و"ابعت رسالة التأكيد تاني" بيستفيد كمان
-    bannerAction: { alignSelf: 'flex-end', marginTop: 6, minHeight: MIN_TOUCH, justifyContent: 'center' },
+    bannerAction: { alignSelf: 'flex-end', marginTop: space.xs, minHeight: MIN_TOUCH, justifyContent: 'center' },
     bannerActionText: { color: c.accentText, fontSize: typeScale.body, fontWeight: '700', textDecorationLine: 'underline' },
     sectionTitle: { color: c.text, fontSize: typeScale.title, fontWeight: '700', textAlign: 'right', marginTop: space.xxl, marginBottom: space.sm },
     emptyState: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'center', paddingVertical: space.xxxl },
@@ -562,7 +568,7 @@ function makeStyles(c: ThemeColors) {
     noWalletsBody: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'center', lineHeight: leading.body },
     noWalletsBtn: {
       backgroundColor: c.accent, borderRadius: radius.lg, minHeight: MIN_TOUCH + 4, paddingHorizontal: 28,
-      alignItems: 'center', justifyContent: 'center', marginTop: 6, alignSelf: 'stretch',
+      alignItems: 'center', justifyContent: 'center', marginTop: space.xs, alignSelf: 'stretch',
     },
     noWalletsBtnText: { color: c.onAccent, fontSize: typeScale.title, fontWeight: '700' },
     txCard: { backgroundColor: c.surface, borderRadius: radius.xl, paddingHorizontal: space.xxl, ...cardElevation(c) },
@@ -576,9 +582,9 @@ function makeStyles(c: ThemeColors) {
     txMid: { flex: 1 },
     txTitleRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: space.sm },
     txTitle: { color: c.text, fontSize: typeScale.body, fontWeight: '500', textAlign: 'right' },
-    txSub: { color: c.textSecondary, fontSize: typeScale.caption, marginTop: 2, textAlign: 'right' },
+    txSub: { color: c.textSecondary, fontSize: typeScale.caption, marginTop: space.hair, textAlign: 'right' },
     txRight: { alignItems: 'flex-start' },
     txAmount: { fontSize: typeScale.body, fontWeight: '700' },
-    txDate: { color: c.textMuted, fontSize: typeScale.caption, marginTop: 2 },
+    txDate: { color: c.textMuted, fontSize: typeScale.caption, marginTop: space.hair },
   });
 }

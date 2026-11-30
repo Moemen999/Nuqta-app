@@ -1,5 +1,6 @@
 import ChargeHomeCards, { usePendingCharges } from '@/components/ChargeHomeCards';
 import IncomeHomeCards, { usePendingIncomes } from '@/components/IncomeHomeCards';
+import { CardTransition } from '@/components/CardTransition';
 import { useTheme, type ThemeColors } from '@/context/ThemeContext';
 import { pendingSummaryPhrase } from '@/lib/pendingSummary';
 import DismissButton from '@/components/DismissButton';
@@ -75,7 +76,7 @@ export default function PendingSummary() {
 
   return (
     <>
-      <View testID="home_pending_row" style={styles.lineRow}>
+      <CardTransition testID="home_pending_row" style={styles.lineRow}>
       <PressableScale
         testID="home_pending_summary"
         style={[styles.line, styles.lineFlex]}
@@ -88,7 +89,7 @@ export default function PendingSummary() {
       </PressableScale>
       <DismissButton testID="home_pending_dismiss" onPress={() => dismiss('pending', dismissKey)} hint={DISMISS_HINT}
         label={dismissLabel('pending')} announce={DISMISSED_ANNOUNCEMENT} />
-      </View>
+      </CardTransition>
 
       <Modal visible={open} transparent animationType="slide" onRequestClose={() => setOpen(false)}>
         <View style={styles.overlay}>
@@ -131,20 +132,20 @@ function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
     // نفس شكل كروت "نزل؟" (خط دهبي على الجنب) — ده مكانهم دلوقتي
     line: {
-      flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', gap: 8,
+      flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', gap: space.sm,
       // دراسة الشكل: من غير إطار حواليه — الشريط الدهبي على البداية بس (زي البانرات)
       backgroundColor: c.surface, borderRadius: radius.lg,
       borderRightWidth: 4, borderRightColor: c.accentText,
-      paddingHorizontal: 14, minHeight: MIN_TOUCH + 8,
+      paddingHorizontal: space.xl, minHeight: MIN_TOUCH + 8,
     },
     // الـ✕ جنب السطر مش جوّاه: زرار جوه زرار قارئ الشاشة بيدمجهم في عنصر واحد
-    lineRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: 8, marginTop: 10 },
+    lineRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: space.sm, marginTop: space.md },
     lineFlex: { flex: 1 },
     lineText: { flex: 1, color: c.text, fontSize: typeScale.body, fontWeight: '700', textAlign: 'right' },
     chevron: { color: c.textSecondary, fontSize: glyphSize.chevron },
     overlay: overlayStyle,
     sheet: { ...sheetStyle(c, { maxHeight: '85%' }), padding: 0, overflow: 'hidden' },
-    content: { padding: 20 },
+    content: { padding: space.xxxl },
     title: sheetTitleStyle(c, 6),
     group: { color: c.textSecondary, fontSize: typeScale.body, fontWeight: '700', textAlign: 'right', marginTop: space.lg, marginBottom: space.sm },
     footer: stickyFooterStyle(c, c.nav),

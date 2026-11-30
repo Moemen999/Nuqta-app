@@ -3,7 +3,7 @@ import SetLockModal from '@/components/SetLockModal';
 import { useAppLock } from '@/context/AppLockContext';
 import { useTheme, type ThemeColors } from '@/context/ThemeContext';
 import { selectionA11y, selectionStyle } from '@/lib/selection';
-import { cardElevation, MIN_TOUCH, space, typeScale, radius, leading } from '@/lib/tokens';
+import { cardElevation, MIN_TOUCH, space, typeScale, radius, leading, scrollEndPad } from '@/lib/tokens';
 import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Button } from '@/components/Button';
@@ -69,7 +69,7 @@ export default function LockScreen_Settings() {
   return (
     <ScrollView
       style={styles.container}
-      contentContainerStyle={[styles.content, { paddingTop: insets.top + 16 }]}
+      contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xxl }]}
       keyboardShouldPersistTaps="handled">
       <View style={styles.headerRow}>
         <BackButton />
@@ -147,7 +147,7 @@ export default function LockScreen_Settings() {
 function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    content: { padding: space.xxl, paddingBottom: 40 },
+    content: { padding: space.xxl, paddingBottom: scrollEndPad },
     headerRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.xl },
     hint: { color: c.textMuted, fontSize: typeScale.caption, textAlign: 'right', marginBottom: space.md, lineHeight: leading.caption },
     card: { backgroundColor: c.surface, borderRadius: radius.lg, padding: space.xl, ...cardElevation(c) },

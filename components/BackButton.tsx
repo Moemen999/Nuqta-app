@@ -1,5 +1,5 @@
 import { useTheme, type ThemeColors } from '@/context/ThemeContext';
-import { MIN_TOUCH, typeScale } from '@/lib/tokens';
+import { MIN_TOUCH, typeScale, space } from '@/lib/tokens';
 import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -39,7 +39,7 @@ export default function BackButton({ onPress }: { onPress?: () => void }) {
 
 function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
-    row: { flexDirection: 'row-reverse', alignItems: 'center', gap: 4, minHeight: MIN_TOUCH, paddingHorizontal: 4 },
+    row: { flexDirection: 'row-reverse', alignItems: 'center', gap: space.xxs, minHeight: MIN_TOUCH, paddingHorizontal: space.xxs },
     text: { color: c.accentText, fontSize: typeScale.body },
   });
 }

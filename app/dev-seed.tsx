@@ -17,7 +17,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/AppText';
 import { ScreenTitle } from '@/components/ScreenTitle';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { cardElevation, radius, space, typeScale } from '@/lib/tokens';
+import { cardElevation, radius, space, typeScale, scrollEndPad } from '@/lib/tokens';
 import { PressableScale } from '@/components/PressableScale';
 
 /**
@@ -164,7 +164,7 @@ function DevSeed() {
   const busy = phase === 'base' || phase === 'linked' || phase === 'wiping';
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={[styles.content, { paddingTop: insets.top + 16 }]}>
+    <ScrollView style={styles.container} contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xxl }]}>
       <View style={styles.headerRow}>
         <BackButton />
         <ScreenTitle>بيانات التجربة (للمطوّر)</ScreenTitle>
@@ -215,8 +215,8 @@ function DevSeed() {
 function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    content: { padding: 16, paddingBottom: 40 },
-    headerRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 },
+    content: { padding: space.xxl, paddingBottom: scrollEndPad },
+    headerRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.xl },
     card: { backgroundColor: c.surface, borderRadius: radius.lg, padding: space.xxl, marginBottom: space.xxl, ...cardElevation(c) },
     label: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'right', marginTop: space.xs },
     value: { color: c.text, fontSize: typeScale.body, textAlign: 'right' },

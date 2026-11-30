@@ -1,7 +1,7 @@
 import FoldedSection from '@/components/FoldedSection';
 import { categoriesPhrase } from '@/lib/archiving';
 import { MONTH_NAMES } from '@/lib/recurringIncome';
-import { cardElevation, MIN_TOUCH, categoryIconSize, radius, space, typeScale, leading } from '@/lib/tokens';
+import { cardElevation, MIN_TOUCH, categoryIconSize, radius, space, typeScale, leading, scrollEndPad } from '@/lib/tokens';
 import { CategoryIcon, categoryInlineRow } from '@/components/CategoryIcon';
 import { useChartColors } from '@/hooks/use-chart-colors';
 
@@ -354,17 +354,17 @@ export default function ShakhbataView() {
 function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    content: { padding: 16, paddingBottom: 40 },
+    content: { padding: space.xxl, paddingBottom: scrollEndPad },
     title: { color: c.text, fontSize: typeScale.title, fontWeight: '700', textAlign: 'right' },
-    subtitle: { color: c.textSecondary, fontSize: typeScale.caption, textAlign: 'right', marginTop: 4, marginBottom: 16, lineHeight: leading.caption },
+    subtitle: { color: c.textSecondary, fontSize: typeScale.caption, textAlign: 'right', marginTop: space.xxs, marginBottom: space.xxl, lineHeight: leading.caption },
     label: { color: c.textSecondary, fontSize: typeScale.caption, textAlign: 'right', marginBottom: space.xs },
     incomeInput: {
       backgroundColor: c.surface2, borderWidth: 1.5, borderColor: c.controlEdge, borderRadius: radius.lg,
-      color: c.text, fontSize: typeScale.hero, fontWeight: '700', paddingHorizontal: 14, paddingVertical: 12, marginBottom: 16,
+      color: c.text, fontSize: typeScale.hero, fontWeight: '700', paddingHorizontal: space.xl, paddingVertical: space.lg, marginBottom: space.xxl,
     },
-    percentHead: { flexDirection: 'row-reverse', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 },
-    percentEditRow: { flexDirection: 'row-reverse', gap: 8, marginTop: 8 },
-    microLabel: { color: c.textSecondary, fontSize: typeScale.caption, textAlign: 'center', marginBottom: 4 },
+    percentHead: { flexDirection: 'row-reverse', justifyContent: 'space-between', alignItems: 'center', marginTop: space.xxs },
+    percentEditRow: { flexDirection: 'row-reverse', gap: space.sm, marginTop: space.sm },
+    microLabel: { color: c.textSecondary, fontSize: typeScale.caption, textAlign: 'center', marginBottom: space.xxs },
     percentInput: { backgroundColor: c.surface2, borderWidth: 1.5, borderColor: c.controlEdge, borderRadius: radius.sm, color: c.text, minHeight: MIN_TOUCH, fontSize: typeScale.body, fontWeight: '700' },
     percentActions: { flexDirection: 'row-reverse', gap: space.sm },
     // زرار نصي بمساحة لمس كاملة (a11y-architect): كان hitSlop فوق وتحت بس
@@ -372,8 +372,8 @@ function makeStyles(c: ThemeColors) {
     textBtnLabel: { color: c.accentText, fontSize: typeScale.caption, fontWeight: '700' },
     loadError: { color: c.dangerText, fontSize: typeScale.caption, textAlign: 'right', marginTop: space.xs, marginBottom: space.sm, lineHeight: leading.caption },
     hintLine: { color: c.textSecondary, fontSize: typeScale.caption, textAlign: 'right', marginTop: space.md, lineHeight: leading.caption },
-    warnText: { color: c.accentText, fontSize: typeScale.caption, textAlign: 'right', marginTop: 8, lineHeight: leading.caption },
-    bucketsWrap: { marginTop: 16, marginBottom: 10 },
+    warnText: { color: c.accentText, fontSize: typeScale.caption, textAlign: 'right', marginTop: space.sm, lineHeight: leading.caption },
+    bucketsWrap: { marginTop: space.xxl, marginBottom: space.md },
     bucketCard: { backgroundColor: c.surface, borderRadius: radius.xl, padding: space.xxl, marginBottom: space.md, ...cardElevation(c) },
     bucketHead: { flexDirection: 'row-reverse', justifyContent: 'space-between' },
     bucketLabel: { color: c.text, fontSize: typeScale.body, fontWeight: '700' },
@@ -381,11 +381,11 @@ function makeStyles(c: ThemeColors) {
     track: { height: 4, backgroundColor: c.borderStrong, borderRadius: radius.track, marginTop: space.md, overflow: 'hidden' },
     fill: { height: '100%', borderRadius: radius.track },
     bucketSpend: { fontSize: typeScale.caption, marginTop: space.xs, textAlign: 'right' },
-    sectionTitle: { color: c.text, fontSize: typeScale.title, fontWeight: '700', textAlign: 'right', marginTop: 16, marginBottom: 4 },
-    hint: { color: c.textSecondary, fontSize: typeScale.caption, textAlign: 'right', marginBottom: 10, lineHeight: leading.caption },
+    sectionTitle: { color: c.text, fontSize: typeScale.title, fontWeight: '700', textAlign: 'right', marginTop: space.xxl, marginBottom: space.xxs },
+    hint: { color: c.textSecondary, fontSize: typeScale.caption, textAlign: 'right', marginBottom: space.md, lineHeight: leading.caption },
     catRow: { backgroundColor: c.surface, borderRadius: radius.lg, padding: space.lg, marginBottom: space.sm },
-    catName: { color: c.text, fontSize: typeScale.body, fontWeight: '500', textAlign: 'right', marginBottom: 8 },
-    catBtns: { flexDirection: 'row-reverse', gap: 6 },
+    catName: { color: c.text, fontSize: typeScale.body, fontWeight: '500', textAlign: 'right', marginBottom: space.sm },
+    catBtns: { flexDirection: 'row-reverse', gap: space.xs },
     catBtn: { flex: 1, borderWidth: 1.5, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center', minHeight: MIN_TOUCH },
   });
 }

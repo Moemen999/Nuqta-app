@@ -503,7 +503,7 @@ export default function AddTransactionModal() {
 
   if (waiting) {
     return (
-      <View testID="tx_waiting" style={[styles.container, styles.content, { paddingTop: insets.top + 16 }]}>
+      <View testID="tx_waiting" style={[styles.container, styles.content, { paddingTop: insets.top + space.xxl }]}>
         {nav && <BlockLeave when={blockLeave} />}
         <ScreenTitle style={styles.screenTitle}>تعديل عملية</ScreenTitle>
         <View style={styles.noWallets}>
@@ -527,7 +527,7 @@ export default function AddTransactionModal() {
 
   if (linkChanged) {
     return (
-      <View testID="tx_link_changed" style={[styles.container, styles.content, { paddingTop: insets.top + 16 }]}>
+      <View testID="tx_link_changed" style={[styles.container, styles.content, { paddingTop: insets.top + space.xxl }]}>
         {nav && <BlockLeave when={blockLeave} />}
         <ScreenTitle style={styles.screenTitle}>{TX_EDIT_OUTCOME_ALERT.gone.title}</ScreenTitle>
         <View style={styles.noWallets}>
@@ -540,7 +540,7 @@ export default function AddTransactionModal() {
 
   if (missing) {
     return (
-      <View testID="tx_missing" style={[styles.container, styles.content, { paddingTop: insets.top + 16 }]}>
+      <View testID="tx_missing" style={[styles.container, styles.content, { paddingTop: insets.top + space.xxl }]}>
         {nav && <BlockLeave when={blockLeave} />}
         <ScreenTitle style={styles.screenTitle}>تعديل عملية</ScreenTitle>
         <View style={styles.noWallets}>
@@ -555,7 +555,7 @@ export default function AddTransactionModal() {
   // نفس قفل YNAB على عمليات التسوية: بتبان، ومبتتعدّلش
   if (existing?.isSettlement) {
     return (
-      <View testID="tx_settlement_locked" style={[styles.container, styles.content, { paddingTop: insets.top + 16 }]}>
+      <View testID="tx_settlement_locked" style={[styles.container, styles.content, { paddingTop: insets.top + space.xxl }]}>
         {nav && <BlockLeave when={blockLeave} />}
         <ScreenTitle style={styles.screenTitle}>تسوية محفظة مؤرشفة</ScreenTitle>
         <View style={styles.noWallets}>
@@ -570,7 +570,7 @@ export default function AddTransactionModal() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
     {nav && <BlockLeave when={blockLeave} />}
     {nav && <LeaveUnsaved when={askBeforeLeave} ask={confirmLeave} />}
-    <ScrollView style={styles.container} contentContainerStyle={[styles.content, { paddingTop: insets.top + 16 }]} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
+    <ScrollView style={styles.container} contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xxl }]} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
       <ScreenTitle style={styles.screenTitle}>{isEdit ? 'تعديل عملية' : 'عملية جديدة'}</ScreenTitle>
 
       {!isEdit && noActiveWallets && (
@@ -692,7 +692,7 @@ function makeStyles(c: ThemeColors, insetBottom: number) {
   return StyleSheet.create({
     screenTitle: { marginBottom: space.xxl },
     container: { flex: 1, backgroundColor: c.bg },
-    content: { padding: space.xxxl, paddingBottom: 24 },
+    content: { padding: space.xxxl, paddingBottom: space.huge },
     row: { flexDirection: 'row-reverse', gap: space.sm, marginBottom: space.sm },
     // دراسة الشكل خطوة 2: الشرايح من غير إطار لحد ما تتختار (`quietSelectionStyle`)، 44 للمس، والمبلغ هو البطل
     typeBtn: { flex: 1, borderWidth: 1.5, borderRadius: radius.md, minHeight: MIN_TOUCH, justifyContent: 'center', alignItems: 'center' },

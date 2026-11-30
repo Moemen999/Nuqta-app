@@ -285,7 +285,7 @@ function makeStyles(c: ThemeColors) {
     container: { flex: 1, backgroundColor: c.bg },
     scrollArea: { flex: 1 },
     // 16 فوق زي ما كان (insets.top + 16) — الـinset بقى على الحاوية برّه
-    content: { padding: space.xxl, paddingTop: 16, paddingBottom: space.huge * 2 },
+    content: { padding: space.xxl, paddingTop: space.xxl, paddingBottom: space.huge * 2 },
     section: { marginTop: space.huge },
     // عناوين الأقسام أصغر وأهدى (دراسة الشكل) — الصفوف هي المهمة
     sectionTitle: { color: c.textSecondary, fontSize: typeScale.caption, fontWeight: '700', textAlign: 'right', marginBottom: space.xs },

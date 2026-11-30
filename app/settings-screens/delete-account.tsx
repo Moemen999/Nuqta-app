@@ -162,7 +162,7 @@ export default function DeleteAccountScreen() {
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + 16 }]} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xxl }]} keyboardShouldPersistTaps="handled">
         <View style={styles.headerRow}>
           <BackButton onPress={busy ? () => {} : undefined} />
           <ScreenTitle>مسح الحساب</ScreenTitle>
@@ -221,7 +221,7 @@ export default function DeleteAccountScreen() {
 const makeStyles = (c: ThemeColors, bottomInset: number) =>
   StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    content: { padding: space.xxl, paddingBottom: 24 },
+    content: { padding: space.xxl, paddingBottom: space.huge },
     // نفس رأس feedback.tsx وlock.tsx (visual-identity-reviewer)
     headerRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.xl },
     card: { backgroundColor: c.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: c.dangerBorder, padding: space.xl, gap: space.sm },

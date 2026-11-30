@@ -74,7 +74,7 @@ export default function DataLoadErrorBanner() {
   if (!visible) return null;
 
   return (
-    <View testID="data_load_error_banner" style={[styles.wrap, { paddingTop: insets.top + 8 }]} accessibilityRole="alert"
+    <View testID="data_load_error_banner" style={[styles.wrap, { paddingTop: insets.top + space.sm }]} accessibilityRole="alert"
       accessibilityLiveRegion="polite">
       <View style={styles.titleRow}>
         <Text style={[styles.title, styles.titleFlex]}>{LOAD_ERROR_TITLE}</Text>
@@ -103,15 +103,15 @@ function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
     wrap: {
       backgroundColor: c.surface, borderBottomWidth: 1, borderColor: c.dangerBorder,
-      paddingHorizontal: 16, paddingBottom: 12,
+      paddingHorizontal: space.xxl, paddingBottom: space.lg,
     },
     title: { color: c.dangerText, fontSize: typeScale.body, fontWeight: '700', textAlign: 'right' },
-    titleRow: { flexDirection: 'row-reverse', alignItems: 'flex-start', gap: 8 },
+    titleRow: { flexDirection: 'row-reverse', alignItems: 'flex-start', gap: space.sm },
     titleFlex: { flex: 1 },
     body: { color: c.text, fontSize: typeScale.body, textAlign: 'right', marginTop: space.xxs, lineHeight: leading.body },
     btn: {
       alignSelf: 'flex-end', marginTop: space.sm, borderWidth: 1, borderColor: c.dangerBorder, borderRadius: radius.md,
-      paddingVertical: 8, paddingHorizontal: 16, minHeight: 44, justifyContent: 'center',
+      paddingVertical: space.sm, paddingHorizontal: space.xxl, minHeight: 44, justifyContent: 'center',
     },
     btnText: { color: c.dangerText, fontSize: typeScale.body, fontWeight: '700' },
     btnRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: space.sm },

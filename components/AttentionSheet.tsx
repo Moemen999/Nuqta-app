@@ -1,5 +1,6 @@
 import DismissButton from '@/components/DismissButton';
 import { TransfersFailedNote } from '@/components/SpendStatus';
+import { CardTransition } from '@/components/CardTransition';
 import { useTheme, type ThemeColors } from '@/context/ThemeContext';
 import { ATTENTION_LINE_HINT, ATTENTION_ROUTE_HINT, attentionSummaryPhrase } from '@/lib/attentionSummary';
 import { DISMISSED_ANNOUNCEMENT, DISMISS_HINT, dismissLabel } from '@/lib/bannerDismiss';
@@ -87,13 +88,13 @@ export default function AttentionSheet({ items, email, loadWindowPassed, transfe
 
   const budgetShown = visible.some(v => v.kind === 'budget');
   // الديون/الجمعية فشلوا: الميزانية بتظهر وتحتها إن الرقم ممكن يكون زيادة — تحت السطر (عنصر واحد) أو آخر الشيت
-  const failedNote = <TransfersFailedNote testID="home_budget_transfers_failed" style={{ marginTop: 6 }} />;
+  const failedNote = <TransfersFailedNote testID="home_budget_transfers_failed" style={{ marginTop: space.xs }} />;
 
   return (
     <>
       {/* الشيت مفتوح وفاضل عنصر واحد (بعد ✕): السطر الفردي مبيتعرضش ورا الشيت — الصف جوه الشيت هو اللي بيتعرض، من غير testID مكرر */}
       {single && open ? null : single ? (
-        <>
+        <CardTransition>
           <View testID={LINE_TEST_ID} style={[styles.singleRow, { borderColor: barColor(single.tone) }]}>
             {/* الـ✕ أخ للجزء اللي بيتداس مش جوّاه: زرار جوه زرار قارئ الشاشة مبيوصلوش */}
             {single.route ? (
@@ -109,18 +110,20 @@ export default function AttentionSheet({ items, email, loadWindowPassed, transfe
             {dismissBtn(single, `attention_dismiss_${single.id}`)}
           </View>
           {single.kind === 'budget' && transfersFailed && failedNote}
-        </>
+        </CardTransition>
       ) : (
-        <PressableScale
-          testID={LINE_TEST_ID}
-          style={styles.line}
-          onPress={() => setOpen(true)}
-          accessibilityRole="button"
-          accessibilityLabel={phrase}
-          accessibilityHint={ATTENTION_LINE_HINT}>
-          <Text style={[styles.lineText, { color: colors.text, fontWeight: '700' }]}>{phrase}</Text>
-          <Text style={styles.chevron} accessible={false}>‹</Text>
-        </PressableScale>
+        <CardTransition>
+          <PressableScale
+            testID={LINE_TEST_ID}
+            style={styles.line}
+            onPress={() => setOpen(true)}
+            accessibilityRole="button"
+            accessibilityLabel={phrase}
+            accessibilityHint={ATTENTION_LINE_HINT}>
+            <Text style={[styles.lineText, { color: colors.text, fontWeight: '700' }]}>{phrase}</Text>
+            <Text style={styles.chevron} accessible={false}>‹</Text>
+          </PressableScale>
+        </CardTransition>
       )}
 
       <Modal visible={open} transparent animationType="slide" onRequestClose={() => setOpen(false)}>
@@ -185,29 +188,29 @@ function makeStyles(c: ThemeColors) {
     flex: { flex: 1, justifyContent: 'center', minHeight: MIN_TOUCH },
     // نفس شكل سطر «مستنيين ردك» (شريط على البداية بس) — بس بلون التحذير مش بلون الدعوة
     line: {
-      flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', gap: 8,
+      flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', gap: space.sm,
       backgroundColor: c.surface, borderRadius: radius.lg, borderRightWidth: 3, borderColor: c.accentText,
-      paddingHorizontal: 14, minHeight: MIN_TOUCH + 8, marginTop: space.md,
+      paddingHorizontal: space.xl, minHeight: MIN_TOUCH + 8, marginTop: space.md,
     },
     singleRow: {
-      flexDirection: 'row-reverse', alignItems: 'center', gap: 8,
+      flexDirection: 'row-reverse', alignItems: 'center', gap: space.sm,
       backgroundColor: c.surface, borderRadius: radius.lg, borderRightWidth: 3,
-      paddingHorizontal: 14, minHeight: MIN_TOUCH + 8, marginTop: space.md,
+      paddingHorizontal: space.xl, minHeight: MIN_TOUCH + 8, marginTop: space.md,
     },
     lineText: { flex: 1, fontSize: typeScale.body, textAlign: 'right', lineHeight: leading.body },
     chevron: { color: c.textSecondary, fontSize: glyphSize.chevron },
     overlay: overlayStyle,
     sheet: { ...sheetStyle(c, { maxHeight: '85%' }), padding: 0, overflow: 'hidden' },
-    content: { padding: 20 },
+    content: { padding: space.xxxl },
     title: sheetTitleStyle(c, 6),
     row: {
       backgroundColor: c.surface, borderRadius: radius.lg, borderRightWidth: 3,
-      paddingHorizontal: 14, paddingVertical: space.sm, marginTop: space.md,
+      paddingHorizontal: space.xl, paddingVertical: space.sm, marginTop: space.md,
     },
-    rowMain: { flexDirection: 'row-reverse', alignItems: 'center', gap: 8 },
+    rowMain: { flexDirection: 'row-reverse', alignItems: 'center', gap: space.sm },
     rowText: { fontSize: typeScale.body, textAlign: 'right', lineHeight: leading.body },
     bodyText: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'right', lineHeight: leading.body },
-    action: { alignSelf: 'flex-end', marginTop: 6, minHeight: MIN_TOUCH, justifyContent: 'center' },
+    action: { alignSelf: 'flex-end', marginTop: space.xs, minHeight: MIN_TOUCH, justifyContent: 'center' },
     actionText: { color: c.accentText, fontSize: typeScale.body, fontWeight: '700', textDecorationLine: 'underline' },
     footer: stickyFooterStyle(c, c.nav),
     closeBtn: {

@@ -6,7 +6,7 @@ import { type BalanceProjection } from '@/lib/finance';
 import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/AppText';
-import { typeScale } from '@/lib/tokens';
+import { typeScale, space } from '@/lib/tokens';
 
 /**
  * سطر صغير تحت خانة المبلغ: الرقم بفواصل، والرصيد رايح فين لو حفظت.
@@ -61,7 +61,7 @@ function PreviewRow({ p, styles }: { p: BalanceProjection; styles: ReturnType<ty
 }
 
 const makeStyles = (c: ThemeColors) => StyleSheet.create({
-  wrap: { marginTop: 6, gap: 2 },
+  wrap: { marginTop: space.xs, gap: space.hair },
   amountText: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'right' },
   row: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between' },
   walletName: { color: c.textSecondary, fontSize: typeScale.caption },

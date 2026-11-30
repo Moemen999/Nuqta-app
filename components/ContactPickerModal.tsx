@@ -157,7 +157,7 @@ function makeStyles(c: ThemeColors) {
     list: { flex: 1, marginTop: space.xs },
     contactRow: { minHeight: ROW_MIN_HEIGHT, paddingVertical: space.xs, justifyContent: 'center', borderBottomWidth: 1, borderBottomColor: c.border },
     contactName: { color: c.text, fontSize: typeScale.body, textAlign: 'right' },
-    contactPhone: { color: c.textMuted, fontSize: typeScale.caption, textAlign: 'right', marginTop: 2 },
+    contactPhone: { color: c.textMuted, fontSize: typeScale.caption, textAlign: 'right', marginTop: space.hair },
     emptyState: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'center', paddingVertical: space.huge },
     createBtn: {
       minHeight: MIN_TOUCH, justifyContent: 'center', alignItems: 'center',

@@ -129,7 +129,7 @@ export default function PersonLedgerScreen() {
   const summaryZeroText = evenWithOpen ? 'اللي ليا قد اللي عليا' : 'متسدد بالكامل';
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={[styles.content, { paddingTop: insets.top + 16 }]}
+    <ScrollView style={styles.container} contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xxl }]}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag">
       <View style={styles.headerRow}>
@@ -265,7 +265,7 @@ function makeStyles(c: ThemeColors) {
     listSide: { alignItems: 'flex-end' },
     balanceRow: { flexDirection: 'row-reverse', alignItems: 'baseline', gap: space.xxs },
     listDelta: { fontSize: typeScale.body, fontWeight: '700' },
-    listSub: { color: c.textSecondary, fontSize: typeScale.caption, textAlign: 'right', marginTop: 2 },
+    listSub: { color: c.textSecondary, fontSize: typeScale.caption, textAlign: 'right', marginTop: space.hair },
     emptyState: { color: c.textSecondary, fontSize: typeScale.body, textAlign: 'center', paddingVertical: space.xxxl },
     sectionTitle: { color: c.text, fontSize: typeScale.title, fontWeight: '700', textAlign: 'right', marginTop: space.huge, marginBottom: space.xs },
     sectionTitleRow: { flexDirection: 'row-reverse', justifyContent: 'space-between', alignItems: 'center', marginTop: space.huge, marginBottom: space.xs },

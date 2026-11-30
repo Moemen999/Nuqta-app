@@ -8,7 +8,7 @@ import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/AppText';
 import { ScreenTitle } from '@/components/ScreenTitle';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { cardElevation, space, radius, typeScale } from '@/lib/tokens';
+import { cardElevation, space, radius, typeScale, scrollEndPad } from '@/lib/tokens';
 
 
 export default function AboutScreen() {
@@ -24,7 +24,7 @@ ${PRIVACY_POLICY_URL}`));
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={[styles.content, { paddingTop: insets.top + 16 }]}>
+    <ScrollView style={styles.container} contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xxl }]}>
       <View style={styles.headerRow}>
         <BackButton />
         <ScreenTitle>عن التطبيق</ScreenTitle>
@@ -51,7 +51,7 @@ ${PRIVACY_POLICY_URL}`));
 function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    content: { padding: space.xxl, paddingBottom: 40 },
+    content: { padding: space.xxl, paddingBottom: scrollEndPad },
     headerRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.xl },
     card: { backgroundColor: c.surface, borderRadius: radius.lg, padding: 18, ...cardElevation(c), alignItems: 'center' },
     appName: { color: c.text, fontSize: typeScale.figure, fontWeight: '700' },
