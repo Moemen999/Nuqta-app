@@ -338,8 +338,10 @@ describe('جرد البانرات اللي اتلمّت', () => {
     gamiya: 'جمعية العيلة: القسط بعد يومين (500 ج.م)',
     verify: 'إيميلك (a@b.c) لسه مش مأكّد — أكّده عشان تأمّن حسابك',
   };
+  // الشهر من TODAY مش currentMonth(): القايمة دي بتتحسب وقت تحميل الملف، قبل الساعة الوهمية في beforeEach —
+  // فكانت بتاخد الشهر الحقيقي ووقعت أول ما الشهر اتغيّر (2026-12-09)
   const ROWS: { row: string; type: 'budget' | 'lowBalance' | 'subscriptionDue' | 'gamiyaDue' | 'verifyEmail' | 'noTxToday'; name?: string; key: string; route?: string; label: string }[] = [
-    { row: 'budget_c1', type: 'budget', name: 'أكل', key: `budget:c1:${currentMonth()}:near`, route: '/(tabs)/planning', label: 'ميزانية أكل قربت تخلص (85 من 100)' },
+    { row: 'budget_c1', type: 'budget', name: 'أكل', key: `budget:c1:${TODAY.slice(0, 7)}:near`, route: '/(tabs)/planning', label: 'ميزانية أكل قربت تخلص (85 من 100)' },
     { row: 'low_w1', type: 'lowBalance', name: 'كاش', key: 'lowBalance:w1', route: '/settings-screens/wallets', label: TEXT.low },
     { row: 'gamiya_m2', type: 'gamiyaDue', name: 'العيلة', key: 'gamiyaDue:m2', route: '/(tabs)/debts', label: TEXT.gamiya },
     { row: 'sub_s1', type: 'subscriptionDue', name: 'نتفليكس', key: `subscriptionDue:s1@${IN2}`, route: '/(tabs)/debts', label: TEXT.sub },
